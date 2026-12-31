@@ -4,7 +4,7 @@
 
 <p align="center">
   <a href="https://github.com/dtraskas/mirrorlake/actions/workflows/ci.yml?query=branch%3Amain"><img src="https://github.com/dtraskas/mirrorlake/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI status on main" /></a>
-  <a href="https://github.com/dtraskas/mirrorlake/releases/tag/v0.0.2"><img src="https://img.shields.io/badge/release-v0.0.2-blue.svg" alt="Release v0.0.2" /></a>
+  <a href="https://github.com/dtraskas/mirrorlake/releases/tag/v0.0.3"><img src="https://img.shields.io/badge/release-v0.0.3-blue.svg" alt="Release v0.0.3" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/licence-Apache%202.0-blue.svg" alt="Licence: Apache 2.0" /></a>
 </p>
 
@@ -14,10 +14,10 @@ manage job definitions and simulate runs without a workspace or credentials.
 
 ## Quick start
 
-Use Python 3.11 or later. Install the v0.0.2 wheel from GitHub Releases.
+Use Python 3.11 or later. Install the v0.0.3 wheel from GitHub Releases.
 
 ```sh
-python -m pip install https://github.com/dtraskas/mirrorlake/releases/download/v0.0.2/mirrorlake-0.0.2-py3-none-any.whl
+python -m pip install https://github.com/dtraskas/mirrorlake/releases/download/v0.0.3/mirrorlake-0.0.3-py3-none-any.whl
 ```
 
 To try the examples from a checkout, use [uv](https://docs.astral.sh/uv/).
@@ -135,7 +135,7 @@ uv run --locked --offline python -m pytest -q
 
 ## Published releases
 
-[v0.0.1](https://github.com/dtraskas/mirrorlake/releases/tag/v0.0.1), [v0.0.2](https://github.com/dtraskas/mirrorlake/releases/tag/v0.0.2)
+[v0.0.1](https://github.com/dtraskas/mirrorlake/releases/tag/v0.0.1), [v0.0.2](https://github.com/dtraskas/mirrorlake/releases/tag/v0.0.2), [v0.0.3](https://github.com/dtraskas/mirrorlake/releases/tag/v0.0.3)
 <!-- supported-features:end -->
 
 ## Contributors

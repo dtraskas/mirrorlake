@@ -1,16 +1,13 @@
 # Changelog
 
-## 0.0.3
+## [0.0.3](https://github.com/dtraskas/mirrorlake/releases/tag/v0.0.3) — 2026-12-31
 
 ### Added
 
-- Create catalogs with comments and string properties.
-- Create and retrieve schemas by qualified name within each catalog.
-- List catalogs and schemas with automatic pagination and built-in schemas.
+- Create, retrieve and list catalogs and schemas with automatic pagination.
+- Update comments and properties, and rename catalogs and schemas while preserving metadata and child relationships.
 - Delete empty user schemas while protecting system schemas.
-- Update catalog and schema comments and properties independently.
-- Rename catalogs and schemas while preserving metadata and child relationships.
-- Delete catalogs, requiring explicit force when user schemas exist.
+- Delete catalogs with explicit force when user schemas exist.
 
 ### Fixed
 
