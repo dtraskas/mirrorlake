@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 500" fill="none">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#0b1a42"/><stop offset=".58" stop-color="#126dcc"/><stop offset="1" stop-color="#8ef9ff"/>
+    </linearGradient>
+    <linearGradient id="lake" x2="0" y2="1">
+      <stop stop-color="#59d5f7"/><stop offset=".48" stop-color="#1762c0"/><stop offset="1" stop-color="#081739"/>
+    </linearGradient>
+    <clipPath id="orb"><circle cx="270" cy="250" r="212"/></clipPath>
+    <g id="ridge">
+      <path fill="#2c81c2" d="m47 242 91-88 34 29 32-31 68 64 96-106 130 136Z"/>
+      <path fill="#163d81" d="m70 244 102-72 32 17 82-98 98 128 38-31 64 58Z"/>
+      <path fill="#b6faff" d="m216 175 70-84 66 87-54-41-8 16-16-16-21 33 4-23Z"/>
+      <path fill="#0e285c" d="m286 91 12 46 86 82-44-19-37-35 7 26-20-38 8-16Z"/>
+      <path fill="#115299" d="m49 244 94-63 63 43 39-26 68 42 96-78 94 86Z"/>
+      <path fill="#091d47" d="m38 215 84-18 92 45 45-21 38 18 47-26 28 9 81-40 65 65H38Z"/>
+    </g>
+  </defs>
+  <circle cx="270" cy="250" r="230" stroke="#4ba4f6" stroke-opacity=".28" stroke-dasharray="3 9"/>
+  <g clip-path="url(#orb)">
+    <path fill="url(#sky)" d="M0 0h540v248H0z"/>
+    <circle cx="192" cy="147" r="36" fill="#dcffff"/>
+    <path stroke="#86e6ff" stroke-width="2" d="M119 102h31m-9-7h58m165 43h74m-38-8h32"/>
+    <use href="#ridge"/>
+    <path fill="url(#lake)" d="M0 247h540v253H0z"/>
+    <use href="#ridge" transform="translate(0 457) scale(1 -.83)" opacity=".61"/>
+    <path stroke="#9dfaff" stroke-width="3" stroke-linecap="round" d="M61 248h425m-362 16h87m15 0h9m76 12h78m-242 13h35m25 0h64m-10 19h85m-215 13h46m-26 27h108m82-16h99m-82 22h42m-142 14h73m-109 26h36m48 12h22"/>
+    <path stroke="#094487" stroke-width="7" d="M51 254h119m212 8h103M149 301h37m83 32h47m-183 30h108m-26 56h140"/>
+  </g>
+  <circle cx="270" cy="250" r="212" stroke="#60cfff" stroke-opacity=".5"/>
+</svg>

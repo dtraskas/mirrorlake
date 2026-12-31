@@ -1,0 +1,101 @@
+name: CI
+
+on:
+  push:
+    branches: ['**']
+  pull_request:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ['3.11', '3.12', '3.13', '3.14']
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: '0.9.22'
+          python-version: ${{ matrix.python }}
+          enable-cache: false
+      - run: uv sync --locked
+      - name: Run offline tests, manual link checks and examples
+        if: matrix.python != '3.12'
+        run: uv run --locked --offline python -m pytest -q tests
+      - name: Run offline tests with statement and branch coverage
+        if: matrix.python == '3.12'
+        run: |
+          uv pip install --no-deps coverage==7.13.5
+          .venv/bin/python -m coverage run -m pytest -q tests
+          .venv/bin/python -m coverage json -o "$RUNNER_TEMP/coverage.json"
+          .venv/bin/python .github/check_coverage.py "$RUNNER_TEMP/coverage.json"
+
+  package:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: '0.9.22'
+          python-version: '3.12'
+          enable-cache: false
+      - name: Review dependency changes
+        if: github.event_name == 'pull_request'
+        uses: actions/dependency-review-action@bbc44d14a204704ccc493733616cd1e93a0321ec # v5.0.1
+        with:
+          fail-on-severity: high
+      - name: Scan reachable history for credentials
+        env:
+          GITLEAKS_SHA256: 551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb
+        run: |
+          cd "$RUNNER_TEMP"
+          curl --fail --silent --show-error --location --retry 3 \
+            https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz -o gitleaks.tar.gz
+          echo "$GITLEAKS_SHA256  gitleaks.tar.gz" | sha256sum --check
+          tar -xzf gitleaks.tar.gz gitleaks
+          cd "$GITHUB_WORKSPACE"
+          "$RUNNER_TEMP/gitleaks" git --redact --no-banner --log-opts="HEAD" .
+      - name: Audit the locked Python dependencies
+        run: |
+          uv export --locked --no-emit-project --no-hashes --output-file "$RUNNER_TEMP/dependencies.txt" >/dev/null
+          uvx --from pip-audit==2.10.1 pip-audit --strict --no-deps --disable-pip -r "$RUNNER_TEMP/dependencies.txt"
+      - name: Lint and check formatting
+        run: |
+          uvx ruff@0.17.8 check src tests examples .github
+          uvx ruff@0.17.8 format --check src tests examples .github
+      - name: Type-check the package
+        run: |
+          uv sync --locked
+          uvx mypy@1.19.1 --python-executable .venv/bin/python src/mirrorlake
+      - name: Build source archive and wheel
+        run: uv build --no-sources
+      - name: Check release tag and distribution contents
+        run: python3 .github/check_dist.py
+      - name: Install with pip outside the checkout and exercise both mocking styles
+        run: |
+          python3 -m venv "$RUNNER_TEMP/smoke"
+          python="$RUNNER_TEMP/smoke/bin/python"
+          "$python" -m pip install dist/*.whl
+          "$python" -m pip check
+          cd "$RUNNER_TEMP"
+          "$python" -I "$GITHUB_WORKSPACE/examples/getting_started.py"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: distributions
+          path: |
+            dist/*.whl
+            dist/*.tar.gz
+          if-no-files-found: error
+          retention-days: 7

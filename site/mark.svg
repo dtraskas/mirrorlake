@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="MirrorLake">
+  <rect width="64" height="64" rx="15" fill="#091a36"/>
+  <path fill="#72e4ef" d="M5 31 21 9l11 14 8-10 19 18H48l-8-8-8 10-11-13-8 11Z"/>
+  <path fill="#46a3ff" d="M6 35h52l-6 5H39l-7 8-7-8H11Zm11 9h7l8 9 8-9h7L32 59Z"/>
+</svg>

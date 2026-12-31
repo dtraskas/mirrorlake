@@ -1,0 +1,15 @@
+# MirrorLake manual
+
+- [Getting started](getting-started/README.md) covers installation, the smoke test and the MVP examples.
+- [Clients](guides/clients/README.md) explains both mocking styles, client lifetimes and the network guard.
+- [Simulated time](guides/time/README.md) shows how to advance a scope's clock and schedule transitions.
+- [Offline route coverage](guides/coverage/README.md) checks unsupported requests alongside a registered route.
+- [Unity Catalog catalogs](api/unity-catalog/catalogs/README.md) shows how to create and read a standard catalog.
+- [Jobs](api/jobs/README.md) covers local job definitions.
+- [Job runs](api/jobs/runs/README.md) explains local IDs, simulated outcomes and cancellation.
+- [CI and packaging](guides/packaging/README.md) covers wheel installation and PyPI releases.
+
+## Completing an API change
+
+Run the offline tests, update the API chapter and run its example.
+Link each new guide or API chapter here.
