@@ -133,9 +133,14 @@ footer .brand { font-size: 18px; margin-bottom: 10px; width: fit-content }
   pre { padding: 16px; font-size: 13px }
   pre code { font-size: inherit }
 }
-@media (max-width: 380px) {
+@media (max-width: 460px) {
   .version { display: none }
   nav .brand { margin-right: auto }
   .actions { gap: 12px }
   .primary { padding-inline: 12px }
+}
+@media (max-width: 360px) {
+  nav { gap: 7px }
+  nav .button svg { display: none }
+  nav .button, #theme { padding-inline: 8px }
 }
