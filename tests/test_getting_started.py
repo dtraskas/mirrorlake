@@ -32,9 +32,28 @@ CHAPTERS = {
             "Decorator: payments",
         ],
     ),
+    "api/unity-catalog/schemas": (
+        "api_unity_catalog_schemas.py",
+        [
+            "payments.bronze",
+            "Missing schema: payments.absent",
+            "Schemas: default information_schema bronze",
+            "Deleted schema: payments.bronze",
+            "Schema tier: refined",
+            "Renamed schema: payments.clean",
+        ],
+    ),
     "api/unity-catalog/catalogs": (
         "api_unity_catalog_catalogs.py",
-        ["payments", "Missing catalog: absent"],
+        [
+            "payments",
+            "Duplicate catalog: payments",
+            "Missing catalog: absent",
+            "Catalogs: payments loans",
+            "Catalog comment: Updated ledger",
+            "Renamed catalog: finance.bronze",
+            "Deleted catalogs: loans and finance",
+        ],
     ),
 }
 

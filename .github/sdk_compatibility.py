@@ -15,7 +15,7 @@ from databricks.sdk.service import catalog, jobs
 
 HERE = Path(__file__).resolve().parent
 BASELINE = HERE / "sdk_baseline.json"
-SERVICES = {"catalogs": catalog.CatalogsAPI, "jobs": jobs.JobsAPI}
+SERVICES = {"catalogs": catalog.CatalogsAPI, "schemas": catalog.SchemasAPI, "jobs": jobs.JobsAPI}
 
 
 def type_name(annotation):

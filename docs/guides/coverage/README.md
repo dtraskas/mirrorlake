@@ -35,7 +35,7 @@ uv run --locked --offline python -m pytest -q tests/test_sdk_inventory.py
 ## Compare SDK versions
 
 The [baseline](../../../.github/sdk_baseline.json) records public method names
-for Jobs and Catalogs. For inventoried methods it also records signatures,
+for Jobs, Catalogs and Schemas. For inventoried methods it also records signatures,
 return types and the fields and enum values reachable through those types.
 
 ```sh

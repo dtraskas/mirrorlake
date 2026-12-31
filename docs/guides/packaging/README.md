@@ -1,8 +1,9 @@
 # CI and PyPI releases
 
 MirrorLake v0.0.1 and v0.0.2 use [GitHub Releases](https://github.com/dtraskas/mirrorlake/releases)
-exclusively. The release workflow verifies both versions and skips the PyPI
-upload. The PyPI setup below applies to later releases.
+exclusively. v0.0.3 is also GitHub-only. The release workflow verifies these
+versions and skips the PyPI upload. Later releases require separate approval
+for PyPI.
 
 [CI](../../../.github/workflows/ci.yml) runs on branch pushes and pull requests.
 It runs the offline tests on Python 3.11–3.14, including the manual link and
@@ -49,14 +50,16 @@ Use a clean dist directory so only one version is present. The
 ## Publish an approved release
 
 After owner approval, publish a stable GitHub release on the approved commit.
-Use a tag matching the package version exactly, for example `v0.0.2` for
-`0.0.2`. A branch push, tag push, draft or prerelease cannot publish to PyPI.
+Use a tag matching the package version exactly, such as `v0.0.3` for
+`0.0.3`. The [release workflow](../../../.github/workflows/publish.yml)
+reruns CI on the release commit. Check that the publishing job was skipped
+and install the GitHub wheel in a fresh environment.
 
-The [publish workflow](../../../.github/workflows/publish.yml) reruns CI on
-the release commit. For v0.0.1 and v0.0.2, check that the publishing job was
-skipped and install the wheel from the GitHub release in a fresh environment.
+## Approve a separate PyPI deployment
 
-For later stable releases, the publishing job can obtain a short-lived PyPI
-credential and upload the verified distributions after all checks pass.
-Verify the released version with `python -m pip install mirrorlake==VERSION`,
-substituting the version you published.
+For a later stable release, the repository owner must explicitly approve
+the exact tag. In GitHub Actions, select the release tag as the workflow
+ref, enter that same tag in `approved_tag` and enable `approve_pypi`.
+The workflow checks the published release, reruns CI and uses a short-lived
+credential to upload the verified distributions. GitHub publication alone
+never triggers a PyPI upload.

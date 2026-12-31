@@ -3,10 +3,22 @@
     "method": "POST",
     "path": "/api/2.1/unity-catalog/catalogs",
     "parameters": [
-      "name"
+      "comment",
+      "name",
+      "properties"
     ],
     "response": "CatalogInfo",
-    "limitations": "Simple lowercase managed catalog names only."
+    "limitations": "Lowercase managed catalogs with string metadata. Duplicate names raise AlreadyExists."
+  },
+  "catalogs.delete": {
+    "method": "DELETE",
+    "path": "/api/2.1/unity-catalog/catalogs/{name}",
+    "parameters": [
+      "force",
+      "name"
+    ],
+    "response": "NoneType",
+    "limitations": "User schemas require force=True. Deletes only the requested catalog and its schemas."
   },
   "catalogs.get": {
     "method": "GET",
@@ -16,6 +28,28 @@
     ],
     "response": "CatalogInfo",
     "limitations": "Only locally created catalogs."
+  },
+  "catalogs.list": {
+    "method": "GET",
+    "path": "/api/2.1/unity-catalog/catalogs",
+    "parameters": [
+      "max_results",
+      "page_token"
+    ],
+    "response": "CatalogInfo",
+    "limitations": "Creation order. Page size capped at 100. Only local catalogs."
+  },
+  "catalogs.update": {
+    "method": "PATCH",
+    "path": "/api/2.1/unity-catalog/catalogs/{name}",
+    "parameters": [
+      "comment",
+      "name",
+      "new_name",
+      "properties"
+    ],
+    "response": "CatalogInfo",
+    "limitations": "Rename a local catalog or replace metadata fields. No ownership or storage changes."
   },
   "jobs.cancel_run": {
     "method": "POST",
@@ -136,5 +170,59 @@
     ],
     "response": "NoneType",
     "limitations": "Merge names and tasks by task key. No field removal."
+  },
+  "schemas.create": {
+    "method": "POST",
+    "path": "/api/2.1/unity-catalog/schemas",
+    "parameters": [
+      "catalog_name",
+      "comment",
+      "name",
+      "properties"
+    ],
+    "response": "SchemaInfo",
+    "limitations": "Requires a local parent and a simple lowercase schema name. String metadata only."
+  },
+  "schemas.delete": {
+    "method": "DELETE",
+    "path": "/api/2.1/unity-catalog/schemas/{full_name}",
+    "parameters": [
+      "force",
+      "full_name"
+    ],
+    "response": "NoneType",
+    "limitations": "Empty user schemas only. Force cannot remove system schemas."
+  },
+  "schemas.get": {
+    "method": "GET",
+    "path": "/api/2.1/unity-catalog/schemas/{full_name}",
+    "parameters": [
+      "full_name"
+    ],
+    "response": "SchemaInfo",
+    "limitations": "Use a qualified catalog.schema name. No browse options."
+  },
+  "schemas.list": {
+    "method": "GET",
+    "path": "/api/2.1/unity-catalog/schemas",
+    "parameters": [
+      "catalog_name",
+      "max_results",
+      "page_token"
+    ],
+    "response": "SchemaInfo",
+    "limitations": "One parent per listing. Page size capped at 100. Includes default and information_schema."
+  },
+  "schemas.update": {
+    "method": "PATCH",
+    "path": "/api/2.1/unity-catalog/schemas/{full_name}",
+    "parameters": [
+      "comment",
+      "full_name",
+      "new_name",
+      "properties"
+    ],
+    "response": "SchemaInfo",
+    "limitations": "Rename within the parent or replace metadata. System schemas are protected."
   }
 }

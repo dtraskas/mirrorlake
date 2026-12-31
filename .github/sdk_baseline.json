@@ -29,6 +29,10 @@
       "PROVISIONING": "PROVISIONING",
       "UPDATING": "UPDATING"
     },
+    "catalog.SchemaInfoSchemaSecretStorageStorageType": {
+      "STORAGE_TYPE_EXTERNAL": "STORAGE_TYPE_EXTERNAL",
+      "STORAGE_TYPE_MANAGED": "STORAGE_TYPE_MANAGED"
+    },
     "catalog.SecurableType": {
       "AGENT_SERVICE": "AGENT_SERVICE",
       "CATALOG": "CATALOG",
@@ -424,14 +428,36 @@
       "share_name": "KEYWORD_ONLY Optional[str] = None",
       "storage_root": "KEYWORD_ONLY Optional[str] = None"
     },
-    "catalogs.delete": {},
+    "catalogs.delete": {
+      "force": "KEYWORD_ONLY Optional[bool] = None",
+      "name": "POSITIONAL_OR_KEYWORD str",
+      "return": "NoneType"
+    },
     "catalogs.get": {
       "include_browse": "KEYWORD_ONLY Optional[bool] = None",
       "name": "POSITIONAL_OR_KEYWORD str",
       "return": "catalog.CatalogInfo"
     },
-    "catalogs.list": {},
-    "catalogs.update": {},
+    "catalogs.list": {
+      "include_browse": "KEYWORD_ONLY Optional[bool] = None",
+      "include_unbound": "KEYWORD_ONLY Optional[bool] = None",
+      "max_results": "KEYWORD_ONLY Optional[int] = None",
+      "page_token": "KEYWORD_ONLY Optional[str] = None",
+      "return": "Iterator[catalog.CatalogInfo]"
+    },
+    "catalogs.update": {
+      "comment": "KEYWORD_ONLY Optional[str] = None",
+      "custom_max_retention_hours": "KEYWORD_ONLY Optional[int] = None",
+      "enable_predictive_optimization": "KEYWORD_ONLY Optional[catalog.EnablePredictiveOptimization] = None",
+      "isolation_mode": "KEYWORD_ONLY Optional[catalog.CatalogIsolationMode] = None",
+      "managed_encryption_settings": "KEYWORD_ONLY Optional[catalog.EncryptionSettings] = None",
+      "name": "POSITIONAL_OR_KEYWORD str",
+      "new_name": "KEYWORD_ONLY Optional[str] = None",
+      "options": "KEYWORD_ONLY Optional[Dict[str, str]] = None",
+      "owner": "KEYWORD_ONLY Optional[str] = None",
+      "properties": "KEYWORD_ONLY Optional[Dict[str, str]] = None",
+      "return": "catalog.CatalogInfo"
+    },
     "jobs.cancel_all_runs": {},
     "jobs.cancel_run": {
       "return": "_internal.Wait[jobs.Run]",
@@ -573,7 +599,45 @@
       "return": "NoneType"
     },
     "jobs.update_permissions": {},
-    "jobs.wait_get_run_job_terminated_or_skipped": {}
+    "jobs.wait_get_run_job_terminated_or_skipped": {},
+    "schemas.create": {
+      "catalog_name": "POSITIONAL_OR_KEYWORD str",
+      "comment": "KEYWORD_ONLY Optional[str] = None",
+      "custom_max_retention_hours": "KEYWORD_ONLY Optional[int] = None",
+      "name": "POSITIONAL_OR_KEYWORD str",
+      "properties": "KEYWORD_ONLY Optional[Dict[str, str]] = None",
+      "return": "catalog.SchemaInfo",
+      "secret_storage": "KEYWORD_ONLY Optional[catalog.SchemaInfoSchemaSecretStorage] = None",
+      "storage_root": "KEYWORD_ONLY Optional[str] = None"
+    },
+    "schemas.delete": {
+      "force": "KEYWORD_ONLY Optional[bool] = None",
+      "full_name": "POSITIONAL_OR_KEYWORD str",
+      "return": "NoneType"
+    },
+    "schemas.get": {
+      "full_name": "POSITIONAL_OR_KEYWORD str",
+      "include_browse": "KEYWORD_ONLY Optional[bool] = None",
+      "return": "catalog.SchemaInfo"
+    },
+    "schemas.list": {
+      "catalog_name": "POSITIONAL_OR_KEYWORD str",
+      "include_browse": "KEYWORD_ONLY Optional[bool] = None",
+      "max_results": "KEYWORD_ONLY Optional[int] = None",
+      "page_token": "KEYWORD_ONLY Optional[str] = None",
+      "return": "Iterator[catalog.SchemaInfo]"
+    },
+    "schemas.update": {
+      "comment": "KEYWORD_ONLY Optional[str] = None",
+      "custom_max_retention_hours": "KEYWORD_ONLY Optional[int] = None",
+      "enable_predictive_optimization": "KEYWORD_ONLY Optional[catalog.EnablePredictiveOptimization] = None",
+      "full_name": "POSITIONAL_OR_KEYWORD str",
+      "new_name": "KEYWORD_ONLY Optional[str] = None",
+      "owner": "KEYWORD_ONLY Optional[str] = None",
+      "properties": "KEYWORD_ONLY Optional[Dict[str, str]] = None",
+      "return": "catalog.SchemaInfo",
+      "secret_storage": "KEYWORD_ONLY Optional[catalog.SchemaInfoSchemaSecretStorage] = None"
+    }
   },
   "models": {
     "catalog.AzureEncryptionSettings": {
@@ -620,6 +684,32 @@
     },
     "catalog.ProvisioningInfo": {
       "state": "Optional[catalog.ProvisioningInfoState] = None"
+    },
+    "catalog.SchemaInfo": {
+      "browse_only": "Optional[bool] = None",
+      "catalog_name": "Optional[str] = None",
+      "catalog_type": "Optional[catalog.CatalogType] = None",
+      "comment": "Optional[str] = None",
+      "created_at": "Optional[int] = None",
+      "created_by": "Optional[str] = None",
+      "custom_max_retention_hours": "Optional[int] = None",
+      "effective_predictive_optimization_flag": "Optional[catalog.EffectivePredictiveOptimizationFlag] = None",
+      "enable_predictive_optimization": "Optional[catalog.EnablePredictiveOptimization] = None",
+      "full_name": "Optional[str] = None",
+      "metastore_id": "Optional[str] = None",
+      "name": "Optional[str] = None",
+      "owner": "Optional[str] = None",
+      "properties": "Optional[Dict[str, str]] = None",
+      "schema_id": "Optional[str] = None",
+      "secret_storage": "Optional[catalog.SchemaInfoSchemaSecretStorage] = None",
+      "storage_location": "Optional[str] = None",
+      "storage_root": "Optional[str] = None",
+      "updated_at": "Optional[int] = None",
+      "updated_by": "Optional[str] = None"
+    },
+    "catalog.SchemaInfoSchemaSecretStorage": {
+      "connection_name": "Optional[str] = None",
+      "storage_type": "Optional[catalog.SchemaInfoSchemaSecretStorageStorageType] = None"
     },
     "compute.Adlsgen2Info": {
       "destination": "str"

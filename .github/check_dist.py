@@ -9,7 +9,7 @@ from pathlib import Path
 
 project = tomllib.loads(Path("pyproject.toml").read_text())["project"]
 version = project["version"]
-if os.environ.get("GITHUB_EVENT_NAME") == "release":
+if os.environ.get("GITHUB_EVENT_NAME") in {"release", "workflow_dispatch"}:
     if os.environ.get("GITHUB_REF") != f"refs/tags/v{version}":
         raise SystemExit(f"Expected release tag v{version}")
 
