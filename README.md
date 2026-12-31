@@ -1,5 +1,5 @@
 <h1 align="center">
-  <img src="logo.svg" alt="MirrorLake" width="280">
+  <img src="logo.svg?v=2" alt="MirrorLake" width="280">
 </h1>
 
 <p align="center">
@@ -78,11 +78,14 @@ def test_provision():
 
 ## Supported APIs
 
+The table describes the current checkout. See the [changelog](CHANGELOG.md)
+for features available in the published wheel.
+
 | Area | SDK methods | Local behaviour |
 | --- | --- | --- |
 | [Unity Catalog](docs/api/unity-catalog/catalogs/README.md) | `catalogs.create`, `catalogs.get` | Create and retrieve standard catalogs by simple lowercase name. |
 | [Job definitions](docs/api/jobs/README.md) | `jobs.create`, `jobs.get`, `jobs.list`, `jobs.update`, `jobs.reset`, `jobs.delete` | Store names and tasks, validate dependencies, filter by name and paginate results. |
-| [Job runs](docs/api/jobs/runs/README.md) | `jobs.run_now`, `jobs.get_run`, `jobs.cancel_run` | Submit and inspect runs, reuse IDs on retry, schedule outcomes, cancel runs and exercise SDK waiters. |
+| [Job runs](docs/api/jobs/runs/README.md) | `jobs.run_now`, `jobs.submit`, `jobs.get_run`, `jobs.list_runs`, `jobs.get_run_output`, `jobs.cancel_run` | Submit one-time tasks or run saved jobs, page through runs by job, read notebook output, reuse IDs on retry, schedule outcomes, cancel runs and exercise SDK waiters. |
 
 ## Documentation
 
@@ -91,7 +94,7 @@ def test_provision():
 - [Manual](docs/README.md) and [getting started](docs/getting-started/README.md)
 - [Client setup and test isolation](docs/guides/clients/README.md)
 - [Simulated time](docs/guides/time/README.md) and its [runnable example](examples/guides_time.py)
-- [Offline route coverage](docs/guides/coverage/README.md)
+- [Offline route coverage, SDK inventory and compatibility monitoring](docs/guides/coverage/README.md)
 - [CI, packaging and PyPI releases](docs/guides/packaging/README.md)
 - Runnable examples for [catalogs](examples/api_unity_catalog_catalogs.py), [jobs](examples/api_jobs.py) and [job runs](examples/api_jobs_runs.py)
 
@@ -126,6 +129,11 @@ uv run --locked --offline python -m pytest -q
 | Job definitions | Supported |
 | Job runs and tasks | Partial |
 | Shared test infrastructure | Partial |
+| SDK compatibility | Supported |
+
+## Published releases
+
+[v0.0.1](https://github.com/dtraskas/mirrorlake/releases/tag/v0.0.1)
 <!-- supported-features:end -->
 
 ## Contributors

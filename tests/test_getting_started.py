@@ -16,6 +16,8 @@ CHAPTERS = {
             "Cannot start a run for a missing job",
             "Outcomes: SUCCESS FAILED CANCELED",
             "Waiter: SUCCESS at 3 simulated seconds",
+            "One-time run: load SUCCESS",
+            "Latest output: ready",
         ],
     ),
     "getting-started": ("getting_started.py", ["Context: payments", "Decorator: payments"]),

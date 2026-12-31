@@ -59,6 +59,36 @@ parameters. A different token or a request without one creates a new run.
 Each scope keeps its own token history. Invalid tokens raise
 `InvalidParameterValue`.
 
+## List runs and read output
+
+`jobs.list_runs(job_id=job_id, limit=1)` yields SDK `BaseRun` items newest
+first. The SDK follows page tokens automatically. Omit the job ID to list
+all runs. An unknown job ID yields an empty iterator. The page size defaults
+to 20 and accepts 1–100. Use a numeric `page_token` to resume at an offset.
+Invalid filters, limits and tokens raise `InvalidParameterValue`.
+
+Pass a string to `mock.configure_run(run_id, output="ready")` to simulate
+notebook output. After success, `jobs.get_run_output(run_id)` returns a
+`RunOutput` with run metadata and the string in `notebook_output.result`.
+Each run has one output fixture. Combining output with a failure raises
+`ValueError`. Unknown runs raise `NotFound`. Reading a pending, canceled,
+failed or unconfigured output raises `InvalidParameterValue`.
+
+## Submit a one-time run
+
+Use `jobs.submit(tasks=[SubmitTask(task_key="load")])` for one ad hoc task.
+The returned SDK waiter exposes a run ID immediately. The run appears in
+unfiltered listings with type `SUBMIT_RUN` and no job ID. Its single task
+shares the run ID and lifecycle. Use the same clock controls, output fixture,
+cancellation and waiter as for a saved job.
+
+Supply exactly one task with a nonblank key and no dependencies. An optional
+`run_name` must be nonblank. An optional `idempotency_token` of 1–64 characters
+reuses the first submission within the scope. Tokens for `run_now` and
+`submit` are independent. Invalid submissions and unsupported options raise
+`InvalidParameterValue` before creating a run. Task definitions are stored
+as data. No job definition is created.
+
 Run the [example](../../../../examples/api_jobs_runs.py) from the checkout root.
 
 ```sh
@@ -70,7 +100,7 @@ from datetime import timedelta
 
 from databricks.sdk import WorkspaceClient
 from databricks.sdk.errors import NotFound
-from databricks.sdk.service.jobs import RunLifeCycleState
+from databricks.sdk.service.jobs import RunLifeCycleState, SubmitTask
 
 import mirrorlake
 
@@ -141,11 +171,37 @@ def wait_for_run():
         print(f"Waiter: {run.state.result_state.value} at {mock.now:g} simulated seconds")
 
 
+def read_output():
+    with mirrorlake.mock() as mock:
+        jobs = WorkspaceClient().jobs
+        job_id = jobs.create(name="report").job_id
+        first = jobs.run_now(job_id=job_id).run_id
+        latest = jobs.run_now(job_id=job_id).run_id
+        mock.configure_run(latest, output="ready")
+        mock.advance(seconds=2)
+        runs = list(jobs.list_runs(job_id=job_id, limit=1))
+        assert [run.run_id for run in runs] == [latest, first]
+        result = jobs.get_run_output(runs[0].run_id)
+        print("Latest output:", result.notebook_output.result)
+
+
+def submit_once():
+    with mirrorlake.mock() as mock:
+        jobs = WorkspaceClient().jobs
+        waiter = jobs.submit(run_name="once", tasks=[SubmitTask(task_key="load")])
+        mock.configure_run(waiter.run_id)
+        run = waiter.result()
+        assert run.job_id is None and not list(jobs.list())
+        print("One-time run:", run.tasks[0].task_key, run.state.result_state.value)
+
+
 if __name__ == "__main__":
     start_run()
     retry_run()
     simulate_runs()
     wait_for_run()
+    submit_once()
+    read_output()
 ```
 
 [Offline tests](../../../../tests/test_api_jobs_runs.py) · [Manual index](../../../README.md)

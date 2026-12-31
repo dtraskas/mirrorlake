@@ -2,7 +2,7 @@ from datetime import timedelta
 
 from databricks.sdk import WorkspaceClient
 from databricks.sdk.errors import NotFound
-from databricks.sdk.service.jobs import RunLifeCycleState
+from databricks.sdk.service.jobs import RunLifeCycleState, SubmitTask
 
 import mirrorlake
 
@@ -73,8 +73,34 @@ def wait_for_run():
         print(f"Waiter: {run.state.result_state.value} at {mock.now:g} simulated seconds")
 
 
+def read_output():
+    with mirrorlake.mock() as mock:
+        jobs = WorkspaceClient().jobs
+        job_id = jobs.create(name="report").job_id
+        first = jobs.run_now(job_id=job_id).run_id
+        latest = jobs.run_now(job_id=job_id).run_id
+        mock.configure_run(latest, output="ready")
+        mock.advance(seconds=2)
+        runs = list(jobs.list_runs(job_id=job_id, limit=1))
+        assert [run.run_id for run in runs] == [latest, first]
+        result = jobs.get_run_output(runs[0].run_id)
+        print("Latest output:", result.notebook_output.result)
+
+
+def submit_once():
+    with mirrorlake.mock() as mock:
+        jobs = WorkspaceClient().jobs
+        waiter = jobs.submit(run_name="once", tasks=[SubmitTask(task_key="load")])
+        mock.configure_run(waiter.run_id)
+        run = waiter.result()
+        assert run.job_id is None and not list(jobs.list())
+        print("One-time run:", run.tasks[0].task_key, run.state.result_state.value)
+
+
 if __name__ == "__main__":
     start_run()
     retry_run()
     simulate_runs()
     wait_for_run()
+    submit_once()
+    read_output()

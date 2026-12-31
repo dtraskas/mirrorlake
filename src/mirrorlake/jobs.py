@@ -36,6 +36,30 @@ def query_number(
     return None
 
 
+def paginate(
+    request: requests_mock.Request,
+    context: requests_mock.Context,
+    key: str,
+    matches: list[dict[str, Any]],
+) -> dict[str, Any]:
+    limit = query_number(request, "limit", 20)
+    start = query_number(request, "page_token", 0)
+    if limit is None or not 1 <= limit <= 100 or start is None:
+        return invalid(context, "Use a limit of 1–100 and a numeric page token.")
+    end = start + limit
+    page: dict[str, Any] = {key: matches[start:end]}
+    if end < len(matches):
+        page["next_page_token"] = str(end)
+    return page
+
+
+def validate_outcome(failure: str | None, output: str | None) -> None:
+    if failure is not None and (not isinstance(failure, str) or not failure.strip()):
+        raise ValueError("Expected a nonblank failure reason.")
+    if output is not None and (failure is not None or not isinstance(output, str)):
+        raise ValueError("Expected a string output for a successful run.")
+
+
 def validate_settings(settings: object) -> str | None:
     if not isinstance(settings, dict):
         return "Expected job settings."
@@ -82,8 +106,9 @@ class JobStore:
         self._ids = count(1)
         self._jobs: dict[int, dict[str, Any]] = {}
         self._runs: dict[int, dict[str, Any]] = {}
-        self._tokens: dict[str, int] = {}
+        self._tokens: dict[tuple[str, str], int] = {}
         self._scheduled: set[int] = set()
+        self._outputs: dict[int, str] = {}
 
     def register(self, adapter: requests_mock.Adapter, host: str) -> None:
         url = f"{host}/api/2.2/jobs"
@@ -98,7 +123,10 @@ class JobStore:
         )
         adapter.register_uri("POST", f"{url}/delete", json=self.delete)
         adapter.register_uri("POST", f"{url}/run-now", json=self.run_now)
+        adapter.register_uri("POST", f"{url}/runs/submit", json=self.submit)
         adapter.register_uri("GET", f"{url}/runs/get", json=self.get_run)
+        adapter.register_uri("GET", f"{url}/runs/list", json=self.list_runs)
+        adapter.register_uri("GET", f"{url}/runs/get-output", json=self.get_run_output)
         adapter.register_uri("POST", f"{url}/runs/cancel", json=self.cancel_run)
 
     def create(
@@ -124,10 +152,6 @@ class JobStore:
     def list_jobs(
         self, request: requests_mock.Request, context: requests_mock.Context
     ) -> dict[str, Any]:
-        limit = query_number(request, "limit", 20)
-        start = query_number(request, "page_token", 0)
-        if limit is None or not 1 <= limit <= 100 or start is None:
-            return invalid(context, "Use a limit of 1–100 and a numeric page token.")
         if request.qs.keys() - {"name", "limit", "page_token"}:
             return invalid(context, "Only name, limit and page_token are supported.")
         names = request.qs.get("name")
@@ -137,11 +161,22 @@ class JobStore:
             for job_id, settings in reversed(self._jobs.items())
             if name is None or settings["name"].casefold() == name.casefold()
         ]
-        end = start + limit
-        page: dict[str, Any] = {"jobs": matches[start:end]}
-        if end < len(matches):
-            page["next_page_token"] = str(end)
-        return page
+        return paginate(request, context, "jobs", matches)
+
+    def list_runs(
+        self, request: requests_mock.Request, context: requests_mock.Context
+    ) -> dict[str, Any]:
+        if request.qs.keys() - {"job_id", "limit", "page_token"}:
+            return invalid(context, "Only job_id, limit and page_token are supported.")
+        job_id = query_number(request, "job_id")
+        if "job_id" in request.qs and job_id is None:
+            return invalid(context, "Expected a numeric job_id.")
+        matches = [
+            run
+            for run in reversed(self._runs.values())
+            if job_id is None or run.get("job_id") == job_id
+        ]
+        return paginate(request, context, "runs", matches)
 
     def change_settings(
         self, request: requests_mock.Request, context: requests_mock.Context, *, replace: bool
@@ -198,33 +233,70 @@ class JobStore:
             return missing(context, "Job", job_id)
         if body.keys() - {"job_id", "job_parameters", "notebook_params", "idempotency_token"}:
             return invalid(context, "Unsupported run option.")
-        token = body.get("idempotency_token")
-        if token is not None and (not isinstance(token, str) or not 1 <= len(token) <= 64):
-            return invalid(context, "An idempotency token must contain 1–64 characters.")
         for key in ("job_parameters", "notebook_params"):
             parameters = body.get(key, {})
             if not isinstance(parameters, dict) or not all(
                 isinstance(value, str) for value in parameters.values()
             ):
                 return invalid(context, f"{key} must map names to strings.")
-        if token is not None and token in self._tokens:
-            run_id = self._tokens[token]
+        return self._start_run(
+            context,
+            body.get("idempotency_token"),
+            {
+                "run_type": "JOB_RUN",
+                "job_id": job_id,
+                "job_parameters": [
+                    {"name": key, "value": value}
+                    for key, value in body.get("job_parameters", {}).items()
+                ],
+                "overriding_parameters": {"notebook_params": body.get("notebook_params", {})},
+            },
+        )
+
+    def submit(
+        self, request: requests_mock.Request, context: requests_mock.Context
+    ) -> dict[str, Any]:
+        body = request.json()
+        if not isinstance(body, dict) or body.keys() - {"tasks", "run_name", "idempotency_token"}:
+            return invalid(context, "Unsupported submission option.")
+        tasks = body.get("tasks")
+        if not isinstance(tasks, list) or len(tasks) != 1:
+            return invalid(context, "Submit exactly one task.")
+        name = body.get("run_name", "One-time run")
+        if error := validate_settings({"name": name, "tasks": tasks}):
+            return invalid(context, error)
+        if error := validate_dependencies(tasks):
+            return invalid(context, error)
+        return self._start_run(
+            context,
+            body.get("idempotency_token"),
+            {"run_type": "SUBMIT_RUN", "run_name": name, "tasks": tasks},
+        )
+
+    def _start_run(
+        self, context: requests_mock.Context, token: object, run: dict[str, Any]
+    ) -> dict[str, Any]:
+        if token is not None and (not isinstance(token, str) or not 1 <= len(token) <= 64):
+            return invalid(context, "An idempotency token must contain 1–64 characters.")
+        key = (run["run_type"], token) if isinstance(token, str) else None
+        if key is not None and key in self._tokens:
+            run_id = self._tokens[key]
+        else:
+            run_id = next(self._ids)
+            run["run_id"] = run_id
+            self._set_state(run, {"life_cycle_state": "PENDING"}, {"state": "PENDING"})
+            self._runs[run_id] = run
+            if key is not None:
+                self._tokens[key] = run_id
+        if run["run_type"] == "JOB_RUN":
             return {"run_id": run_id, "number_in_job": run_id}
-        run_id = next(self._ids)
-        self._runs[run_id] = {
-            "job_id": job_id,
-            "run_id": run_id,
-            "state": {"life_cycle_state": "PENDING"},
-            "status": {"state": "PENDING"},
-            "job_parameters": [
-                {"name": key, "value": value}
-                for key, value in body.get("job_parameters", {}).items()
-            ],
-            "overriding_parameters": {"notebook_params": body.get("notebook_params", {})},
-        }
-        if token is not None:
-            self._tokens[token] = run_id
-        return {"run_id": run_id, "number_in_job": run_id}
+        return {"run_id": run_id}
+
+    @staticmethod
+    def _set_state(run: dict[str, Any], state: dict[str, str], status: dict[str, Any]) -> None:
+        run.update(state=state, status=status)
+        for task in run.get("tasks", []):
+            task.update(run_id=run["run_id"], state=state, status=status)
 
     def configure_run(
         self,
@@ -233,6 +305,7 @@ class JobStore:
         start_after: float,
         finish_after: float,
         failure: str | None,
+        output: str | None,
     ) -> None:
         if type(run_id) is not int or run_id not in self._runs:
             raise ValueError("Unknown run ID in this scope.")
@@ -241,13 +314,11 @@ class JobStore:
             raise ValueError("Only an unscheduled pending run can be configured.")
         if not 0 <= start_after < finish_after:
             raise ValueError("Expected 0 <= start_after < finish_after.")
-        if failure is not None and (not isinstance(failure, str) or not failure.strip()):
-            raise ValueError("Expected a nonblank failure reason.")
+        validate_outcome(failure, output)
 
         def start() -> None:
             if run["status"]["state"] == "PENDING":
-                run["state"] = {"life_cycle_state": "RUNNING"}
-                run["status"] = {"state": "RUNNING"}
+                self._set_state(run, {"life_cycle_state": "RUNNING"}, {"state": "RUNNING"})
 
         def finish() -> None:
             if failure is None:
@@ -259,20 +330,18 @@ class JobStore:
         clock.schedule(finish_after, finish)
         clock.schedule(start_after, start)
         self._scheduled.add(run_id)
+        if output is not None:
+            self._outputs[run_id] = output
 
     @staticmethod
     def _terminate(run: dict[str, Any], result: str, code: str, message: str) -> None:
         if run["status"]["state"] == "TERMINATED":
             return
-        run["state"] = {
-            "life_cycle_state": "TERMINATED",
-            "result_state": result,
-            "state_message": message,
-        }
-        run["status"] = {
-            "state": "TERMINATED",
-            "termination_details": {"code": code, "message": message},
-        }
+        JobStore._set_state(
+            run,
+            {"life_cycle_state": "TERMINATED", "result_state": result, "state_message": message},
+            {"state": "TERMINATED", "termination_details": {"code": code, "message": message}},
+        )
 
     def cancel_run(
         self, request: requests_mock.Request, context: requests_mock.Context
@@ -299,3 +368,21 @@ class JobStore:
         if run_id not in self._runs:
             return missing(context, "Run", run_id)
         return self._runs[run_id]
+
+    def get_run_output(
+        self, request: requests_mock.Request, context: requests_mock.Context
+    ) -> dict[str, Any]:
+        run_id = query_number(request, "run_id")
+        if run_id is None:
+            return invalid(context, "Expected a numeric run_id.")
+        if run_id not in self._runs:
+            return missing(context, "Run", run_id)
+        if (
+            run_id not in self._outputs
+            or self._runs[run_id]["state"].get("result_state") != "SUCCESS"
+        ):
+            return invalid(context, "No completed notebook output for this run.")
+        return {
+            "metadata": self._runs[run_id],
+            "notebook_output": {"result": self._outputs[run_id], "truncated": False},
+        }

@@ -1,0 +1,70 @@
+name: Monitor Databricks SDK
+
+on:
+  schedule:
+    - cron: '17 6 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sdk-monitor
+  cancel-in-progress: false
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    outputs:
+      actionable: ${{ steps.compare.outputs.actionable }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: '0.9.22'
+          python-version: '3.12'
+          enable-cache: false
+      - name: Install the latest stable SDK outside the project environment
+        run: |
+          uv venv --python 3.12 "$RUNNER_TEMP/probe"
+          uv pip install --python "$RUNNER_TEMP/probe/bin/python" --prerelease disallow \
+            databricks-sdk requests-mock==1.12.1 'pytest>=8,<10'
+      - name: Compare the SDK and run offline tests
+        id: compare
+        env:
+          PYTHONPATH: ${{ github.workspace }}/src
+        run: '"$RUNNER_TEMP/probe/bin/python" .github/sdk_monitor.py "$RUNNER_TEMP/report"'
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: sdk-compatibility
+          path: ${{ runner.temp }}/report/
+          if-no-files-found: error
+          retention-days: 14
+
+  issue:
+    needs: probe
+    if: github.repository == 'dtraskas/mirrorlake' && github.ref == 'refs/heads/main' && needs.probe.outputs.actionable == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      issues: write
+    steps:
+      - name: Create or update the open compatibility issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          set -euo pipefail
+          title='Databricks SDK compatibility review'
+          body="The latest stable SDK needs review. See the [comparison and offline test report]($RUN_URL)."
+          number=$(gh api --paginate "repos/$GH_REPO/issues?state=open&per_page=100" \
+            --jq '.[] | select(.title == "Databricks SDK compatibility review" and .user.login == "github-actions[bot]" and .pull_request == null) | .number' | sed -n '1p')
+          if [[ -n "$number" ]]; then
+            gh api --method PATCH "repos/$GH_REPO/issues/$number" -f body="$body" --silent
+          else
+            gh api --method POST "repos/$GH_REPO/issues" -f title="$title" -f body="$body" --silent
+          fi

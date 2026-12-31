@@ -31,9 +31,10 @@ class _Controls(Clock):
         start_after: float = 1,
         finish_after: float = 2,
         failure: str | None = None,
+        output: str | None = None,
     ) -> None:
         """Schedule a run relative to the current simulated time."""
-        self._jobs.configure_run(self, run_id, start_after, finish_after, failure)
+        self._jobs.configure_run(self, run_id, start_after, finish_after, failure, output)
 
 
 def _unsupported(request: requests_mock.Request, context: requests_mock.Context) -> Never:

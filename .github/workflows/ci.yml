@@ -27,6 +27,10 @@ jobs:
           python-version: ${{ matrix.python }}
           enable-cache: false
       - run: uv sync --locked
+      - name: Verify SDK operations and local routes
+        run: |
+          uv run --locked --offline python .github/sdk_compatibility.py check
+          uv run --locked --offline python -m pytest -q tests/test_sdk_inventory.py
       - name: Run offline tests, manual link checks and examples
         if: matrix.python != '3.12'
         run: uv run --locked --offline python -m pytest -q tests

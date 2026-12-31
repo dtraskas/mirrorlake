@@ -4,6 +4,8 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    ignore:
+      - dependency-name: databricks-sdk
     groups:
       python-minor-and-patch:
         update-types: [minor, patch]

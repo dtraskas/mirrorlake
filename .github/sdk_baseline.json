@@ -1,0 +1,1950 @@
+{
+  "enums": {
+    "catalog.CatalogIsolationMode": {
+      "ISOLATED": "ISOLATED",
+      "OPEN": "OPEN"
+    },
+    "catalog.CatalogType": {
+      "DELTASHARING_CATALOG": "DELTASHARING_CATALOG",
+      "FOREIGN_CATALOG": "FOREIGN_CATALOG",
+      "INTERNAL_CATALOG": "INTERNAL_CATALOG",
+      "MANAGED_CATALOG": "MANAGED_CATALOG",
+      "MANAGED_ONLINE_CATALOG": "MANAGED_ONLINE_CATALOG",
+      "SYSTEM_CATALOG": "SYSTEM_CATALOG"
+    },
+    "catalog.EffectivePredictiveOptimizationFlagInheritedFromType": {
+      "CATALOG": "CATALOG",
+      "SCHEMA": "SCHEMA"
+    },
+    "catalog.EnablePredictiveOptimization": {
+      "DISABLE": "DISABLE",
+      "ENABLE": "ENABLE",
+      "INHERIT": "INHERIT"
+    },
+    "catalog.ProvisioningInfoState": {
+      "ACTIVE": "ACTIVE",
+      "DEGRADED": "DEGRADED",
+      "DELETING": "DELETING",
+      "FAILED": "FAILED",
+      "PROVISIONING": "PROVISIONING",
+      "UPDATING": "UPDATING"
+    },
+    "catalog.SecurableType": {
+      "AGENT_SERVICE": "AGENT_SERVICE",
+      "CATALOG": "CATALOG",
+      "CLEAN_ROOM": "CLEAN_ROOM",
+      "CONNECTION": "CONNECTION",
+      "CREDENTIAL": "CREDENTIAL",
+      "EXTERNAL_LOCATION": "EXTERNAL_LOCATION",
+      "EXTERNAL_METADATA": "EXTERNAL_METADATA",
+      "FEATURE": "FEATURE",
+      "FUNCTION": "FUNCTION",
+      "MCP_SERVICE": "MCP_SERVICE",
+      "METASTORE": "METASTORE",
+      "MODEL": "MODEL",
+      "MODEL_PROVIDER_SERVICE": "MODEL_PROVIDER_SERVICE",
+      "MODEL_SERVICE": "MODEL_SERVICE",
+      "PIPELINE": "PIPELINE",
+      "PROVIDER": "PROVIDER",
+      "RECIPIENT": "RECIPIENT",
+      "SCHEMA": "SCHEMA",
+      "SHARE": "SHARE",
+      "SKILL": "SKILL",
+      "STAGING_TABLE": "STAGING_TABLE",
+      "STORAGE_CREDENTIAL": "STORAGE_CREDENTIAL",
+      "TABLE": "TABLE",
+      "VOLUME": "VOLUME"
+    },
+    "compute.AwsAvailability": {
+      "ON_DEMAND": "ON_DEMAND",
+      "SPOT": "SPOT",
+      "SPOT_WITH_FALLBACK": "SPOT_WITH_FALLBACK"
+    },
+    "compute.AzureAvailability": {
+      "ON_DEMAND_AZURE": "ON_DEMAND_AZURE",
+      "SPOT_AZURE": "SPOT_AZURE",
+      "SPOT_WITH_FALLBACK_AZURE": "SPOT_WITH_FALLBACK_AZURE"
+    },
+    "compute.ConfidentialComputeType": {
+      "CONFIDENTIAL_COMPUTE_TYPE_NONE": "CONFIDENTIAL_COMPUTE_TYPE_NONE",
+      "SEV_SNP": "SEV_SNP"
+    },
+    "compute.DataSecurityMode": {
+      "DATA_SECURITY_MODE_AUTO": "DATA_SECURITY_MODE_AUTO",
+      "DATA_SECURITY_MODE_DEDICATED": "DATA_SECURITY_MODE_DEDICATED",
+      "DATA_SECURITY_MODE_STANDARD": "DATA_SECURITY_MODE_STANDARD",
+      "LEGACY_PASSTHROUGH": "LEGACY_PASSTHROUGH",
+      "LEGACY_SINGLE_USER": "LEGACY_SINGLE_USER",
+      "LEGACY_SINGLE_USER_STANDARD": "LEGACY_SINGLE_USER_STANDARD",
+      "LEGACY_TABLE_ACL": "LEGACY_TABLE_ACL",
+      "NONE": "NONE",
+      "SINGLE_USER": "SINGLE_USER",
+      "USER_ISOLATION": "USER_ISOLATION"
+    },
+    "compute.DependencyMode": {
+      "DEPENDENCY_MODE_AUTO": "DEPENDENCY_MODE_AUTO",
+      "DEPENDENCY_MODE_CLUSTER_LIBRARIES": "DEPENDENCY_MODE_CLUSTER_LIBRARIES",
+      "DEPENDENCY_MODE_ENVIRONMENTS": "DEPENDENCY_MODE_ENVIRONMENTS"
+    },
+    "compute.EbsVolumeType": {
+      "GENERAL_PURPOSE_SSD": "GENERAL_PURPOSE_SSD",
+      "THROUGHPUT_OPTIMIZED_HDD": "THROUGHPUT_OPTIMIZED_HDD"
+    },
+    "compute.GcpAvailability": {
+      "ON_DEMAND_GCP": "ON_DEMAND_GCP",
+      "PREEMPTIBLE_GCP": "PREEMPTIBLE_GCP",
+      "PREEMPTIBLE_WITH_FALLBACK_GCP": "PREEMPTIBLE_WITH_FALLBACK_GCP"
+    },
+    "compute.HardwareAcceleratorType": {
+      "GPU_1X_A10": "GPU_1xA10",
+      "GPU_1X_H100": "GPU_1xH100",
+      "GPU_8X_B300": "GPU_8xB300",
+      "GPU_8X_H100": "GPU_8xH100"
+    },
+    "compute.Kind": {
+      "CLASSIC_PREVIEW": "CLASSIC_PREVIEW"
+    },
+    "compute.RuntimeEngine": {
+      "NULL": "NULL",
+      "PHOTON": "PHOTON",
+      "STANDARD": "STANDARD"
+    },
+    "jobs.AiExtractFunctionMode": {
+      "MODE_PRECISION": "MODE_PRECISION"
+    },
+    "jobs.AiParseDocumentFunctionDescriptionElementType": {
+      "DESCRIPTION_ELEMENT_TYPE_ALL": "DESCRIPTION_ELEMENT_TYPE_ALL",
+      "DESCRIPTION_ELEMENT_TYPE_FIGURE": "DESCRIPTION_ELEMENT_TYPE_FIGURE"
+    },
+    "jobs.AiRuntimeTaskPriorityClass": {
+      "HIGH": "HIGH",
+      "NORMAL": "NORMAL",
+      "PREEMPTABLE": "PREEMPTABLE"
+    },
+    "jobs.AlertEvaluationState": {
+      "ERROR": "ERROR",
+      "OK": "OK",
+      "TRIGGERED": "TRIGGERED",
+      "UNKNOWN": "UNKNOWN"
+    },
+    "jobs.AuthenticationMethod": {
+      "OAUTH": "OAUTH",
+      "PAT": "PAT"
+    },
+    "jobs.CleanRoomTaskRunLifeCycleState": {
+      "BLOCKED": "BLOCKED",
+      "INTERNAL_ERROR": "INTERNAL_ERROR",
+      "PENDING": "PENDING",
+      "QUEUED": "QUEUED",
+      "RUNNING": "RUNNING",
+      "RUN_LIFE_CYCLE_STATE_UNSPECIFIED": "RUN_LIFE_CYCLE_STATE_UNSPECIFIED",
+      "SKIPPED": "SKIPPED",
+      "TERMINATED": "TERMINATED",
+      "TERMINATING": "TERMINATING",
+      "WAITING_FOR_RETRY": "WAITING_FOR_RETRY"
+    },
+    "jobs.CleanRoomTaskRunResultState": {
+      "CANCELED": "CANCELED",
+      "DISABLED": "DISABLED",
+      "EVICTED": "EVICTED",
+      "EXCLUDED": "EXCLUDED",
+      "FAILED": "FAILED",
+      "MAXIMUM_CONCURRENT_RUNS_REACHED": "MAXIMUM_CONCURRENT_RUNS_REACHED",
+      "RUN_RESULT_STATE_UNSPECIFIED": "RUN_RESULT_STATE_UNSPECIFIED",
+      "SUCCESS": "SUCCESS",
+      "SUCCESS_WITH_FAILURES": "SUCCESS_WITH_FAILURES",
+      "TIMEDOUT": "TIMEDOUT",
+      "UPSTREAM_CANCELED": "UPSTREAM_CANCELED",
+      "UPSTREAM_EVICTED": "UPSTREAM_EVICTED",
+      "UPSTREAM_FAILED": "UPSTREAM_FAILED"
+    },
+    "jobs.ComputeSpecAcceleratorType": {
+      "GPU_1X_A10": "GPU_1xA10",
+      "GPU_1X_H100": "GPU_1xH100",
+      "GPU_1X_RTX6000": "GPU_1xRTX6000",
+      "GPU_8X_B300": "GPU_8xB300",
+      "GPU_8X_H100": "GPU_8xH100"
+    },
+    "jobs.Condition": {
+      "ALL_UPDATED": "ALL_UPDATED",
+      "ANY_UPDATED": "ANY_UPDATED"
+    },
+    "jobs.ConditionTaskOp": {
+      "EQUAL_TO": "EQUAL_TO",
+      "GREATER_THAN": "GREATER_THAN",
+      "GREATER_THAN_OR_EQUAL": "GREATER_THAN_OR_EQUAL",
+      "LESS_THAN": "LESS_THAN",
+      "LESS_THAN_OR_EQUAL": "LESS_THAN_OR_EQUAL",
+      "NOT_EQUAL": "NOT_EQUAL"
+    },
+    "jobs.DayOfWeek": {
+      "FRIDAY": "FRIDAY",
+      "MONDAY": "MONDAY",
+      "SATURDAY": "SATURDAY",
+      "SUNDAY": "SUNDAY",
+      "THURSDAY": "THURSDAY",
+      "TUESDAY": "TUESDAY",
+      "WEDNESDAY": "WEDNESDAY"
+    },
+    "jobs.DbtPlatformRunStatus": {
+      "CANCELLED": "CANCELLED",
+      "ERROR": "ERROR",
+      "QUEUED": "QUEUED",
+      "RUNNING": "RUNNING",
+      "STARTING": "STARTING",
+      "SUCCESS": "SUCCESS"
+    },
+    "jobs.Format": {
+      "MULTI_TASK": "MULTI_TASK",
+      "SINGLE_TASK": "SINGLE_TASK"
+    },
+    "jobs.GitProvider": {
+      "AWS_CODE_COMMIT": "awsCodeCommit",
+      "AZURE_DEV_OPS_SERVICES": "azureDevOpsServices",
+      "BITBUCKET_CLOUD": "bitbucketCloud",
+      "BITBUCKET_SERVER": "bitbucketServer",
+      "GIT_HUB": "gitHub",
+      "GIT_HUB_ENTERPRISE": "gitHubEnterprise",
+      "GIT_LAB": "gitLab",
+      "GIT_LAB_ENTERPRISE_EDITION": "gitLabEnterpriseEdition"
+    },
+    "jobs.JobCompletionTriggerConfigurationIfStatus": {
+      "DONE": "DONE",
+      "FAILED": "FAILED",
+      "SUCCESS": "SUCCESS"
+    },
+    "jobs.JobDeploymentKind": {
+      "BUNDLE": "BUNDLE",
+      "SYSTEM_MANAGED": "SYSTEM_MANAGED"
+    },
+    "jobs.JobEditMode": {
+      "EDITABLE": "EDITABLE",
+      "UI_LOCKED": "UI_LOCKED"
+    },
+    "jobs.JobPermissionLevel": {
+      "CAN_EDIT": "CAN_EDIT",
+      "CAN_MANAGE": "CAN_MANAGE",
+      "CAN_MANAGE_RUN": "CAN_MANAGE_RUN",
+      "CAN_VIEW": "CAN_VIEW",
+      "IS_OWNER": "IS_OWNER"
+    },
+    "jobs.JobSourceDirtyState": {
+      "DISCONNECTED": "DISCONNECTED",
+      "NOT_SYNCED": "NOT_SYNCED"
+    },
+    "jobs.JobsHealthMetric": {
+      "RUN_DURATION_SECONDS": "RUN_DURATION_SECONDS",
+      "STREAMING_BACKLOG_BYTES": "STREAMING_BACKLOG_BYTES",
+      "STREAMING_BACKLOG_FILES": "STREAMING_BACKLOG_FILES",
+      "STREAMING_BACKLOG_RECORDS": "STREAMING_BACKLOG_RECORDS",
+      "STREAMING_BACKLOG_SECONDS": "STREAMING_BACKLOG_SECONDS"
+    },
+    "jobs.JobsHealthOperator": {
+      "GREATER_THAN": "GREATER_THAN"
+    },
+    "jobs.ModelTriggerConfigurationCondition": {
+      "MODEL_ALIAS_SET": "MODEL_ALIAS_SET",
+      "MODEL_CREATED": "MODEL_CREATED",
+      "MODEL_VERSION_READY": "MODEL_VERSION_READY"
+    },
+    "jobs.PauseStatus": {
+      "PAUSED": "PAUSED",
+      "UNPAUSED": "UNPAUSED"
+    },
+    "jobs.PerformanceTarget": {
+      "COST_OPTIMIZED": "COST_OPTIMIZED",
+      "PERFORMANCE_OPTIMIZED": "PERFORMANCE_OPTIMIZED",
+      "STANDARD": "STANDARD"
+    },
+    "jobs.PeriodicTriggerConfigurationTimeUnit": {
+      "DAYS": "DAYS",
+      "HOURS": "HOURS",
+      "MINUTES": "MINUTES",
+      "WEEKS": "WEEKS"
+    },
+    "jobs.QueueDetailsCodeCode": {
+      "ACTIVE_RUNS_LIMIT_REACHED": "ACTIVE_RUNS_LIMIT_REACHED",
+      "ACTIVE_RUN_JOB_TASKS_LIMIT_REACHED": "ACTIVE_RUN_JOB_TASKS_LIMIT_REACHED",
+      "MAX_CONCURRENT_RUNS_REACHED": "MAX_CONCURRENT_RUNS_REACHED"
+    },
+    "jobs.RefreshGranularity": {
+      "REFRESH_GRANULARITY_DAY": "REFRESH_GRANULARITY_DAY",
+      "REFRESH_GRANULARITY_MONTH": "REFRESH_GRANULARITY_MONTH",
+      "REFRESH_GRANULARITY_QUARTER": "REFRESH_GRANULARITY_QUARTER",
+      "REFRESH_GRANULARITY_YEAR": "REFRESH_GRANULARITY_YEAR"
+    },
+    "jobs.RefreshPolicyMode": {
+      "REFRESH_POLICY_MODE_HYBRID": "REFRESH_POLICY_MODE_HYBRID",
+      "REFRESH_POLICY_MODE_IMPORT_ONLY": "REFRESH_POLICY_MODE_IMPORT_ONLY"
+    },
+    "jobs.RepairHistoryItemType": {
+      "ORIGINAL": "ORIGINAL",
+      "REPAIR": "REPAIR"
+    },
+    "jobs.RunIf": {
+      "ALL_DONE": "ALL_DONE",
+      "ALL_FAILED": "ALL_FAILED",
+      "ALL_SUCCESS": "ALL_SUCCESS",
+      "AT_LEAST_ONE_FAILED": "AT_LEAST_ONE_FAILED",
+      "AT_LEAST_ONE_SUCCESS": "AT_LEAST_ONE_SUCCESS",
+      "NONE_FAILED": "NONE_FAILED"
+    },
+    "jobs.RunLifeCycleState": {
+      "BLOCKED": "BLOCKED",
+      "INTERNAL_ERROR": "INTERNAL_ERROR",
+      "PENDING": "PENDING",
+      "QUEUED": "QUEUED",
+      "RUNNING": "RUNNING",
+      "SKIPPED": "SKIPPED",
+      "TERMINATED": "TERMINATED",
+      "TERMINATING": "TERMINATING",
+      "WAITING_FOR_RETRY": "WAITING_FOR_RETRY"
+    },
+    "jobs.RunLifecycleStateV2State": {
+      "BLOCKED": "BLOCKED",
+      "PENDING": "PENDING",
+      "QUEUED": "QUEUED",
+      "RUNNING": "RUNNING",
+      "TERMINATED": "TERMINATED",
+      "TERMINATING": "TERMINATING",
+      "WAITING": "WAITING"
+    },
+    "jobs.RunResultState": {
+      "CANCELED": "CANCELED",
+      "DISABLED": "DISABLED",
+      "EXCLUDED": "EXCLUDED",
+      "FAILED": "FAILED",
+      "MAXIMUM_CONCURRENT_RUNS_REACHED": "MAXIMUM_CONCURRENT_RUNS_REACHED",
+      "SUCCESS": "SUCCESS",
+      "SUCCESS_WITH_FAILURES": "SUCCESS_WITH_FAILURES",
+      "TIMEDOUT": "TIMEDOUT",
+      "UPSTREAM_CANCELED": "UPSTREAM_CANCELED",
+      "UPSTREAM_FAILED": "UPSTREAM_FAILED"
+    },
+    "jobs.RunType": {
+      "JOB_RUN": "JOB_RUN",
+      "SUBMIT_RUN": "SUBMIT_RUN",
+      "WORKFLOW_RUN": "WORKFLOW_RUN"
+    },
+    "jobs.Source": {
+      "GIT": "GIT",
+      "WORKSPACE": "WORKSPACE"
+    },
+    "jobs.SqlAlertState": {
+      "OK": "OK",
+      "TRIGGERED": "TRIGGERED",
+      "UNKNOWN": "UNKNOWN"
+    },
+    "jobs.SqlConditionTriggerMode": {
+      "QUERY_RETURNS_ROWS": "QUERY_RETURNS_ROWS",
+      "RESULT_VALUE_CHANGES": "RESULT_VALUE_CHANGES"
+    },
+    "jobs.SqlDashboardWidgetOutputStatus": {
+      "CANCELLED": "CANCELLED",
+      "FAILED": "FAILED",
+      "PENDING": "PENDING",
+      "RUNNING": "RUNNING",
+      "SUCCESS": "SUCCESS"
+    },
+    "jobs.StorageMode": {
+      "DIRECT_QUERY": "DIRECT_QUERY",
+      "DUAL": "DUAL",
+      "IMPORT": "IMPORT"
+    },
+    "jobs.SubscriptionAttachmentDataAttachmentFileFormat": {
+      "FILE_FORMAT_CSV": "FILE_FORMAT_CSV",
+      "FILE_FORMAT_EXCEL": "FILE_FORMAT_EXCEL",
+      "FILE_FORMAT_TSV": "FILE_FORMAT_TSV"
+    },
+    "jobs.SubscriptionAttachmentPageAttachmentPageSelection": {
+      "PAGE_SELECTION_ALL": "PAGE_SELECTION_ALL",
+      "PAGE_SELECTION_SUBSET": "PAGE_SELECTION_SUBSET"
+    },
+    "jobs.TaskRetryMode": {
+      "NEVER": "NEVER",
+      "ON_FAILURE": "ON_FAILURE"
+    },
+    "jobs.TerminationCodeCode": {
+      "BREAKING_CHANGE": "BREAKING_CHANGE",
+      "BUDGET_POLICY_LIMIT_EXCEEDED": "BUDGET_POLICY_LIMIT_EXCEEDED",
+      "CANCELED": "CANCELED",
+      "CLOUD_FAILURE": "CLOUD_FAILURE",
+      "CLUSTER_ERROR": "CLUSTER_ERROR",
+      "CLUSTER_REQUEST_LIMIT_EXCEEDED": "CLUSTER_REQUEST_LIMIT_EXCEEDED",
+      "DISABLED": "DISABLED",
+      "DRIVER_ERROR": "DRIVER_ERROR",
+      "FEATURE_DISABLED": "FEATURE_DISABLED",
+      "INTERNAL_ERROR": "INTERNAL_ERROR",
+      "INVALID_CLUSTER_REQUEST": "INVALID_CLUSTER_REQUEST",
+      "INVALID_RUN_CONFIGURATION": "INVALID_RUN_CONFIGURATION",
+      "LIBRARY_INSTALLATION_ERROR": "LIBRARY_INSTALLATION_ERROR",
+      "MAX_CONCURRENT_RUNS_EXCEEDED": "MAX_CONCURRENT_RUNS_EXCEEDED",
+      "MAX_JOB_QUEUE_SIZE_EXCEEDED": "MAX_JOB_QUEUE_SIZE_EXCEEDED",
+      "MAX_SPARK_CONTEXTS_EXCEEDED": "MAX_SPARK_CONTEXTS_EXCEEDED",
+      "REPOSITORY_CHECKOUT_FAILED": "REPOSITORY_CHECKOUT_FAILED",
+      "RESOURCE_NOT_FOUND": "RESOURCE_NOT_FOUND",
+      "RUN_EXECUTION_ERROR": "RUN_EXECUTION_ERROR",
+      "SKIPPED": "SKIPPED",
+      "STORAGE_ACCESS_ERROR": "STORAGE_ACCESS_ERROR",
+      "SUCCESS": "SUCCESS",
+      "SUCCESS_WITH_FAILURES": "SUCCESS_WITH_FAILURES",
+      "UNAUTHORIZED_ERROR": "UNAUTHORIZED_ERROR",
+      "USER_CANCELED": "USER_CANCELED",
+      "WORKSPACE_RUN_LIMIT_EXCEEDED": "WORKSPACE_RUN_LIMIT_EXCEEDED"
+    },
+    "jobs.TerminationTypeType": {
+      "CLIENT_ERROR": "CLIENT_ERROR",
+      "CLOUD_FAILURE": "CLOUD_FAILURE",
+      "INTERNAL_ERROR": "INTERNAL_ERROR",
+      "SUCCESS": "SUCCESS"
+    },
+    "jobs.TriggerType": {
+      "CONTINUOUS": "CONTINUOUS",
+      "CONTINUOUS_RESTART": "CONTINUOUS_RESTART",
+      "FILE_ARRIVAL": "FILE_ARRIVAL",
+      "JOB_COMPLETION": "JOB_COMPLETION",
+      "ONE_TIME": "ONE_TIME",
+      "PERIODIC": "PERIODIC",
+      "RETRY": "RETRY",
+      "RUN_JOB_TASK": "RUN_JOB_TASK",
+      "TABLE": "TABLE"
+    }
+  },
+  "methods": {
+    "catalogs.create": {
+      "comment": "KEYWORD_ONLY Optional[str] = None",
+      "connection_name": "KEYWORD_ONLY Optional[str] = None",
+      "custom_max_retention_hours": "KEYWORD_ONLY Optional[int] = None",
+      "managed_encryption_settings": "KEYWORD_ONLY Optional[catalog.EncryptionSettings] = None",
+      "name": "POSITIONAL_OR_KEYWORD str",
+      "options": "KEYWORD_ONLY Optional[Dict[str, str]] = None",
+      "properties": "KEYWORD_ONLY Optional[Dict[str, str]] = None",
+      "provider_name": "KEYWORD_ONLY Optional[str] = None",
+      "return": "catalog.CatalogInfo",
+      "share_name": "KEYWORD_ONLY Optional[str] = None",
+      "storage_root": "KEYWORD_ONLY Optional[str] = None"
+    },
+    "catalogs.delete": {},
+    "catalogs.get": {
+      "include_browse": "KEYWORD_ONLY Optional[bool] = None",
+      "name": "POSITIONAL_OR_KEYWORD str",
+      "return": "catalog.CatalogInfo"
+    },
+    "catalogs.list": {},
+    "catalogs.update": {},
+    "jobs.cancel_all_runs": {},
+    "jobs.cancel_run": {
+      "return": "_internal.Wait[jobs.Run]",
+      "run_id": "POSITIONAL_OR_KEYWORD int"
+    },
+    "jobs.cancel_run_and_wait": {},
+    "jobs.create": {
+      "access_control_list": "KEYWORD_ONLY Optional[List[jobs.JobAccessControlRequest]] = None",
+      "budget_policy_id": "KEYWORD_ONLY Optional[str] = None",
+      "continuous": "KEYWORD_ONLY Optional[jobs.Continuous] = None",
+      "deployment": "KEYWORD_ONLY Optional[jobs.JobDeployment] = None",
+      "description": "KEYWORD_ONLY Optional[str] = None",
+      "duration_target": "KEYWORD_ONLY Optional[str] = None",
+      "edit_mode": "KEYWORD_ONLY Optional[jobs.JobEditMode] = None",
+      "email_notifications": "KEYWORD_ONLY Optional[jobs.JobEmailNotifications] = None",
+      "environment_variables": "KEYWORD_ONLY Optional[List[jobs.JobEnvironmentVariables]] = None",
+      "environments": "KEYWORD_ONLY Optional[List[jobs.JobEnvironment]] = None",
+      "format": "KEYWORD_ONLY Optional[jobs.Format] = None",
+      "git_source": "KEYWORD_ONLY Optional[jobs.GitSource] = None",
+      "health": "KEYWORD_ONLY Optional[jobs.JobsHealthRules] = None",
+      "job_clusters": "KEYWORD_ONLY Optional[List[jobs.JobCluster]] = None",
+      "max_concurrent_runs": "KEYWORD_ONLY Optional[int] = None",
+      "name": "KEYWORD_ONLY Optional[str] = None",
+      "notification_settings": "KEYWORD_ONLY Optional[jobs.JobNotificationSettings] = None",
+      "parameters": "KEYWORD_ONLY Optional[List[jobs.JobParameterDefinition]] = None",
+      "parent_path": "KEYWORD_ONLY Optional[str] = None",
+      "performance_target": "KEYWORD_ONLY Optional[jobs.PerformanceTarget] = None",
+      "queue": "KEYWORD_ONLY Optional[jobs.QueueSettings] = None",
+      "return": "jobs.CreateResponse",
+      "run_as": "KEYWORD_ONLY Optional[jobs.JobRunAs] = None",
+      "schedule": "KEYWORD_ONLY Optional[jobs.CronSchedule] = None",
+      "tags": "KEYWORD_ONLY Optional[Dict[str, str]] = None",
+      "tasks": "KEYWORD_ONLY Optional[List[jobs.Task]] = None",
+      "timeout_seconds": "KEYWORD_ONLY Optional[int] = None",
+      "trigger": "KEYWORD_ONLY Optional[jobs.TriggerSettings] = None",
+      "triggers": "KEYWORD_ONLY Optional[List[jobs.TriggerConfiguration]] = None",
+      "usage_policy_id": "KEYWORD_ONLY Optional[str] = None",
+      "webhook_notifications": "KEYWORD_ONLY Optional[jobs.WebhookNotifications] = None"
+    },
+    "jobs.delete": {
+      "job_id": "POSITIONAL_OR_KEYWORD int",
+      "return": "NoneType"
+    },
+    "jobs.delete_run": {},
+    "jobs.export_run": {},
+    "jobs.get": {
+      "include_trigger_state": "KEYWORD_ONLY Optional[bool] = None",
+      "job_id": "POSITIONAL_OR_KEYWORD int",
+      "page_token": "KEYWORD_ONLY Optional[str] = None",
+      "return": "jobs.Job"
+    },
+    "jobs.get_permission_levels": {},
+    "jobs.get_permissions": {},
+    "jobs.get_run": {
+      "include_history": "KEYWORD_ONLY Optional[bool] = None",
+      "include_resolved_values": "KEYWORD_ONLY Optional[bool] = None",
+      "page_token": "KEYWORD_ONLY Optional[str] = None",
+      "return": "jobs.Run",
+      "run_id": "POSITIONAL_OR_KEYWORD int"
+    },
+    "jobs.get_run_output": {
+      "return": "jobs.RunOutput",
+      "run_id": "POSITIONAL_OR_KEYWORD int"
+    },
+    "jobs.list": {
+      "expand_tasks": "KEYWORD_ONLY Optional[bool] = None",
+      "limit": "KEYWORD_ONLY Optional[int] = None",
+      "name": "KEYWORD_ONLY Optional[str] = None",
+      "offset": "KEYWORD_ONLY Optional[int] = None",
+      "page_token": "KEYWORD_ONLY Optional[str] = None",
+      "return": "Iterator[jobs.BaseJob]"
+    },
+    "jobs.list_runs": {
+      "active_only": "KEYWORD_ONLY Optional[bool] = None",
+      "completed_only": "KEYWORD_ONLY Optional[bool] = None",
+      "expand_tasks": "KEYWORD_ONLY Optional[bool] = None",
+      "job_id": "KEYWORD_ONLY Optional[int] = None",
+      "limit": "KEYWORD_ONLY Optional[int] = None",
+      "offset": "KEYWORD_ONLY Optional[int] = None",
+      "page_token": "KEYWORD_ONLY Optional[str] = None",
+      "return": "Iterator[jobs.BaseRun]",
+      "run_type": "KEYWORD_ONLY Optional[jobs.RunType] = None",
+      "start_time_from": "KEYWORD_ONLY Optional[int] = None",
+      "start_time_to": "KEYWORD_ONLY Optional[int] = None"
+    },
+    "jobs.repair_run": {},
+    "jobs.repair_run_and_wait": {},
+    "jobs.reset": {
+      "job_id": "POSITIONAL_OR_KEYWORD int",
+      "new_settings": "POSITIONAL_OR_KEYWORD jobs.JobSettings",
+      "return": "NoneType"
+    },
+    "jobs.run_now": {
+      "dbt_commands": "KEYWORD_ONLY Optional[List[str]] = None",
+      "duration_target": "KEYWORD_ONLY Optional[str] = None",
+      "idempotency_token": "KEYWORD_ONLY Optional[str] = None",
+      "jar_params": "KEYWORD_ONLY Optional[List[str]] = None",
+      "job_id": "POSITIONAL_OR_KEYWORD int",
+      "job_parameters": "KEYWORD_ONLY Optional[Dict[str, str]] = None",
+      "notebook_params": "KEYWORD_ONLY Optional[Dict[str, str]] = None",
+      "only": "KEYWORD_ONLY Optional[List[str]] = None",
+      "performance_target": "KEYWORD_ONLY Optional[jobs.PerformanceTarget] = None",
+      "pipeline_params": "KEYWORD_ONLY Optional[jobs.PipelineParams] = None",
+      "python_named_params": "KEYWORD_ONLY Optional[Dict[str, str]] = None",
+      "python_params": "KEYWORD_ONLY Optional[List[str]] = None",
+      "queue": "KEYWORD_ONLY Optional[jobs.QueueSettings] = None",
+      "return": "_internal.Wait[jobs.Run]",
+      "spark_submit_params": "KEYWORD_ONLY Optional[List[str]] = None",
+      "sql_params": "KEYWORD_ONLY Optional[Dict[str, str]] = None"
+    },
+    "jobs.run_now_and_wait": {},
+    "jobs.set_permissions": {},
+    "jobs.submit": {
+      "access_control_list": "KEYWORD_ONLY Optional[List[jobs.JobAccessControlRequest]] = None",
+      "budget_policy_id": "KEYWORD_ONLY Optional[str] = None",
+      "duration_target": "KEYWORD_ONLY Optional[str] = None",
+      "email_notifications": "KEYWORD_ONLY Optional[jobs.JobEmailNotifications] = None",
+      "environment_variables": "KEYWORD_ONLY Optional[List[jobs.JobEnvironmentVariables]] = None",
+      "environments": "KEYWORD_ONLY Optional[List[jobs.JobEnvironment]] = None",
+      "git_source": "KEYWORD_ONLY Optional[jobs.GitSource] = None",
+      "health": "KEYWORD_ONLY Optional[jobs.JobsHealthRules] = None",
+      "idempotency_token": "KEYWORD_ONLY Optional[str] = None",
+      "notification_settings": "KEYWORD_ONLY Optional[jobs.JobNotificationSettings] = None",
+      "performance_target": "KEYWORD_ONLY Optional[jobs.PerformanceTarget] = None",
+      "queue": "KEYWORD_ONLY Optional[jobs.QueueSettings] = None",
+      "return": "_internal.Wait[jobs.Run]",
+      "run_as": "KEYWORD_ONLY Optional[jobs.JobRunAs] = None",
+      "run_name": "KEYWORD_ONLY Optional[str] = None",
+      "tasks": "KEYWORD_ONLY Optional[List[jobs.SubmitTask]] = None",
+      "timeout_seconds": "KEYWORD_ONLY Optional[int] = None",
+      "usage_policy_id": "KEYWORD_ONLY Optional[str] = None",
+      "webhook_notifications": "KEYWORD_ONLY Optional[jobs.WebhookNotifications] = None"
+    },
+    "jobs.submit_and_wait": {},
+    "jobs.update": {
+      "fields_to_remove": "KEYWORD_ONLY Optional[List[str]] = None",
+      "job_id": "POSITIONAL_OR_KEYWORD int",
+      "new_settings": "KEYWORD_ONLY Optional[jobs.JobSettings] = None",
+      "return": "NoneType"
+    },
+    "jobs.update_permissions": {},
+    "jobs.wait_get_run_job_terminated_or_skipped": {}
+  },
+  "models": {
+    "catalog.AzureEncryptionSettings": {
+      "azure_cmk_access_connector_id": "Optional[str] = None",
+      "azure_cmk_managed_identity_id": "Optional[str] = None",
+      "azure_tenant_id": "str"
+    },
+    "catalog.CatalogInfo": {
+      "browse_only": "Optional[bool] = None",
+      "catalog_type": "Optional[catalog.CatalogType] = None",
+      "comment": "Optional[str] = None",
+      "connection_name": "Optional[str] = None",
+      "created_at": "Optional[int] = None",
+      "created_by": "Optional[str] = None",
+      "custom_max_retention_hours": "Optional[int] = None",
+      "effective_predictive_optimization_flag": "Optional[catalog.EffectivePredictiveOptimizationFlag] = None",
+      "enable_predictive_optimization": "Optional[catalog.EnablePredictiveOptimization] = None",
+      "full_name": "Optional[str] = None",
+      "isolation_mode": "Optional[catalog.CatalogIsolationMode] = None",
+      "managed_encryption_settings": "Optional[catalog.EncryptionSettings] = None",
+      "metastore_id": "Optional[str] = None",
+      "name": "Optional[str] = None",
+      "options": "Optional[Dict[str, str]] = None",
+      "owner": "Optional[str] = None",
+      "properties": "Optional[Dict[str, str]] = None",
+      "provider_name": "Optional[str] = None",
+      "provisioning_info": "Optional[catalog.ProvisioningInfo] = None",
+      "securable_type": "Optional[catalog.SecurableType] = None",
+      "share_name": "Optional[str] = None",
+      "storage_location": "Optional[str] = None",
+      "storage_root": "Optional[str] = None",
+      "updated_at": "Optional[int] = None",
+      "updated_by": "Optional[str] = None"
+    },
+    "catalog.EffectivePredictiveOptimizationFlag": {
+      "inherited_from_name": "Optional[str] = None",
+      "inherited_from_type": "Optional[catalog.EffectivePredictiveOptimizationFlagInheritedFromType] = None",
+      "value": "catalog.EnablePredictiveOptimization"
+    },
+    "catalog.EncryptionSettings": {
+      "azure_encryption_settings": "Optional[catalog.AzureEncryptionSettings] = None",
+      "azure_key_vault_key_id": "Optional[str] = None",
+      "customer_managed_key_id": "Optional[str] = None"
+    },
+    "catalog.ProvisioningInfo": {
+      "state": "Optional[catalog.ProvisioningInfoState] = None"
+    },
+    "compute.Adlsgen2Info": {
+      "destination": "str"
+    },
+    "compute.AutoScale": {
+      "max_workers": "Optional[int] = None",
+      "min_workers": "Optional[int] = None"
+    },
+    "compute.AwsAttributes": {
+      "availability": "Optional[compute.AwsAvailability] = None",
+      "ebs_volume_count": "Optional[int] = None",
+      "ebs_volume_iops": "Optional[int] = None",
+      "ebs_volume_size": "Optional[int] = None",
+      "ebs_volume_throughput": "Optional[int] = None",
+      "ebs_volume_type": "Optional[compute.EbsVolumeType] = None",
+      "first_on_demand": "Optional[int] = None",
+      "instance_profile_arn": "Optional[str] = None",
+      "spot_bid_price_percent": "Optional[int] = None",
+      "zone_id": "Optional[str] = None"
+    },
+    "compute.AzureAttributes": {
+      "availability": "Optional[compute.AzureAvailability] = None",
+      "capacity_reservation_group": "Optional[str] = None",
+      "first_on_demand": "Optional[int] = None",
+      "log_analytics_info": "Optional[compute.LogAnalyticsInfo] = None",
+      "spot_bid_max_price": "Optional[float] = None"
+    },
+    "compute.ClientsTypes": {
+      "jobs": "Optional[bool] = None",
+      "notebooks": "Optional[bool] = None"
+    },
+    "compute.ClusterLogConf": {
+      "dbfs": "Optional[compute.DbfsStorageInfo] = None",
+      "s3": "Optional[compute.S3StorageInfo] = None",
+      "volumes": "Optional[compute.VolumesStorageInfo] = None"
+    },
+    "compute.ClusterSpec": {
+      "apply_policy_default_values": "Optional[bool] = None",
+      "autoscale": "Optional[compute.AutoScale] = None",
+      "autotermination_minutes": "Optional[int] = None",
+      "aws_attributes": "Optional[compute.AwsAttributes] = None",
+      "azure_attributes": "Optional[compute.AzureAttributes] = None",
+      "cluster_log_conf": "Optional[compute.ClusterLogConf] = None",
+      "cluster_name": "Optional[str] = None",
+      "custom_tags": "Optional[Dict[str, str]] = None",
+      "data_security_mode": "Optional[compute.DataSecurityMode] = None",
+      "dependency_mode": "Optional[compute.DependencyMode] = None",
+      "docker_image": "Optional[compute.DockerImage] = None",
+      "driver_instance_pool_id": "Optional[str] = None",
+      "driver_node_type_flexibility": "Optional[compute.NodeTypeFlexibility] = None",
+      "driver_node_type_id": "Optional[str] = None",
+      "enable_elastic_disk": "Optional[bool] = None",
+      "enable_local_disk_encryption": "Optional[bool] = None",
+      "gcp_attributes": "Optional[compute.GcpAttributes] = None",
+      "init_scripts": "Optional[List[compute.InitScriptInfo]] = None",
+      "instance_pool_id": "Optional[str] = None",
+      "is_single_node": "Optional[bool] = None",
+      "kind": "Optional[compute.Kind] = None",
+      "node_type_id": "Optional[str] = None",
+      "num_workers": "Optional[int] = None",
+      "policy_id": "Optional[str] = None",
+      "remote_disk_throughput": "Optional[int] = None",
+      "runtime_engine": "Optional[compute.RuntimeEngine] = None",
+      "single_user_name": "Optional[str] = None",
+      "spark_conf": "Optional[Dict[str, str]] = None",
+      "spark_env_vars": "Optional[Dict[str, str]] = None",
+      "spark_version": "Optional[str] = None",
+      "ssh_public_keys": "Optional[List[str]] = None",
+      "total_initial_remote_disk_size": "Optional[int] = None",
+      "use_ml_runtime": "Optional[bool] = None",
+      "worker_node_type_flexibility": "Optional[compute.NodeTypeFlexibility] = None",
+      "workload_type": "Optional[compute.WorkloadType] = None"
+    },
+    "compute.DbfsStorageInfo": {
+      "destination": "str"
+    },
+    "compute.DockerBasicAuth": {
+      "password": "Optional[str] = None",
+      "username": "Optional[str] = None"
+    },
+    "compute.DockerImage": {
+      "basic_auth": "Optional[compute.DockerBasicAuth] = None",
+      "url": "Optional[str] = None"
+    },
+    "compute.Environment": {
+      "base_environment": "Optional[str] = None",
+      "client": "Optional[str] = None",
+      "dependencies": "Optional[List[str]] = None",
+      "environment_version": "Optional[str] = None",
+      "image_uri": "Optional[str] = None",
+      "java_dependencies": "Optional[List[str]] = None",
+      "project_environment": "Optional[str] = None"
+    },
+    "compute.GcpAttributes": {
+      "availability": "Optional[compute.GcpAvailability] = None",
+      "boot_disk_size": "Optional[int] = None",
+      "confidential_compute_type": "Optional[compute.ConfidentialComputeType] = None",
+      "first_on_demand": "Optional[int] = None",
+      "google_service_account": "Optional[str] = None",
+      "local_ssd_count": "Optional[int] = None",
+      "use_preemptible_executors": "Optional[bool] = None",
+      "zone_id": "Optional[str] = None"
+    },
+    "compute.GcsStorageInfo": {
+      "destination": "str"
+    },
+    "compute.InitScriptInfo": {
+      "abfss": "Optional[compute.Adlsgen2Info] = None",
+      "dbfs": "Optional[compute.DbfsStorageInfo] = None",
+      "file": "Optional[compute.LocalFileInfo] = None",
+      "gcs": "Optional[compute.GcsStorageInfo] = None",
+      "s3": "Optional[compute.S3StorageInfo] = None",
+      "volumes": "Optional[compute.VolumesStorageInfo] = None",
+      "workspace": "Optional[compute.WorkspaceStorageInfo] = None"
+    },
+    "compute.Library": {
+      "cran": "Optional[compute.RCranLibrary] = None",
+      "egg": "Optional[str] = None",
+      "jar": "Optional[str] = None",
+      "maven": "Optional[compute.MavenLibrary] = None",
+      "pypi": "Optional[compute.PythonPyPiLibrary] = None",
+      "requirements": "Optional[str] = None",
+      "whl": "Optional[str] = None"
+    },
+    "compute.LocalFileInfo": {
+      "destination": "str"
+    },
+    "compute.LogAnalyticsInfo": {
+      "log_analytics_primary_key": "Optional[str] = None",
+      "log_analytics_workspace_id": "Optional[str] = None"
+    },
+    "compute.MavenLibrary": {
+      "coordinates": "str",
+      "exclusions": "Optional[List[str]] = None",
+      "repo": "Optional[str] = None"
+    },
+    "compute.NodeTypeFlexibility": {
+      "alternate_node_type_ids": "Optional[List[str]] = None",
+      "aws_context_id": "Optional[str] = None"
+    },
+    "compute.PythonPyPiLibrary": {
+      "package": "str",
+      "repo": "Optional[str] = None"
+    },
+    "compute.RCranLibrary": {
+      "package": "str",
+      "repo": "Optional[str] = None"
+    },
+    "compute.S3StorageInfo": {
+      "canned_acl": "Optional[str] = None",
+      "destination": "str",
+      "enable_encryption": "Optional[bool] = None",
+      "encryption_type": "Optional[str] = None",
+      "endpoint": "Optional[str] = None",
+      "kms_key": "Optional[str] = None",
+      "region": "Optional[str] = None"
+    },
+    "compute.VolumesStorageInfo": {
+      "destination": "str"
+    },
+    "compute.WorkloadType": {
+      "clients": "compute.ClientsTypes"
+    },
+    "compute.WorkspaceStorageInfo": {
+      "destination": "str"
+    },
+    "jobs.AiClassifyFunction": {
+      "enable_confidence_scores": "Optional[bool] = None",
+      "enable_rationales": "Optional[bool] = None",
+      "inline_labels": "Optional[jobs.AiClassifyFunctionInlineLabels] = None",
+      "instructions": "Optional[str] = None",
+      "multilabel": "Optional[bool] = None",
+      "version": "str"
+    },
+    "jobs.AiClassifyFunctionInlineLabels": {
+      "labels": "List[jobs.AiClassifyFunctionLabel]"
+    },
+    "jobs.AiClassifyFunctionLabel": {
+      "description": "Optional[str] = None",
+      "name": "str"
+    },
+    "jobs.AiExtractFunction": {
+      "enable_citations": "Optional[bool] = None",
+      "enable_confidence_scores": "Optional[bool] = None",
+      "instructions": "Optional[str] = None",
+      "mode": "Optional[jobs.AiExtractFunctionMode] = None",
+      "schema": "Optional[str] = None",
+      "version": "str"
+    },
+    "jobs.AiFunctionTask": {
+      "ai_classify": "Optional[jobs.AiClassifyFunction] = None",
+      "ai_extract": "Optional[jobs.AiExtractFunction] = None",
+      "ai_parse_document": "Optional[jobs.AiParseDocumentFunction] = None",
+      "delta_table": "Optional[jobs.DeltaTableSource] = None",
+      "output": "jobs.QualifiedName",
+      "volume": "Optional[jobs.VolumeSource] = None"
+    },
+    "jobs.AiFunctionTaskOutput": {
+      "estimated_time_remaining": "Optional[google.protobuf.duration_pb2.Duration] = None",
+      "failed_row_count": "Optional[int] = None",
+      "output_table": "Optional[jobs.QualifiedName] = None",
+      "succeeded_row_count": "Optional[int] = None",
+      "total_row_count": "Optional[int] = None"
+    },
+    "jobs.AiParseDocumentFunction": {
+      "description_element_types": "Optional[List[jobs.AiParseDocumentFunctionDescriptionElementType]] = None",
+      "image_output_path": "Optional[str] = None",
+      "page_range": "Optional[str] = None",
+      "version": "str"
+    },
+    "jobs.AiRuntimeTask": {
+      "code_source_path": "Optional[str] = None",
+      "deployments": "List[jobs.DeploymentSpec]",
+      "docker_image_url": "Optional[str] = None",
+      "experiment": "str",
+      "mlflow_artifact_location": "Optional[str] = None",
+      "mlflow_experiment_directory": "Optional[str] = None",
+      "mlflow_run": "Optional[str] = None",
+      "priority_class": "Optional[jobs.AiRuntimeTaskPriorityClass] = None",
+      "unity_catalog_image_path": "Optional[str] = None"
+    },
+    "jobs.AiRuntimeTaskOutput": {
+      "mlflow_experiment_id": "Optional[str] = None",
+      "mlflow_run_id": "Optional[str] = None",
+      "status_message": "Optional[str] = None"
+    },
+    "jobs.AlertTask": {
+      "alert_id": "Optional[str] = None",
+      "parameters": "Optional[Dict[str, str]] = None",
+      "subscribers": "Optional[List[jobs.AlertTaskSubscriber]] = None",
+      "warehouse_id": "Optional[str] = None",
+      "workspace_path": "Optional[str] = None"
+    },
+    "jobs.AlertTaskOutput": {
+      "alert_state": "Optional[jobs.AlertEvaluationState] = None"
+    },
+    "jobs.AlertTaskSubscriber": {
+      "destination_id": "Optional[str] = None",
+      "user_name": "Optional[str] = None"
+    },
+    "jobs.BaseJob": {
+      "created_time": "Optional[int] = None",
+      "creator_user_name": "Optional[str] = None",
+      "effective_budget_policy_id": "Optional[str] = None",
+      "effective_usage_policy_id": "Optional[str] = None",
+      "has_more": "Optional[bool] = None",
+      "job_id": "Optional[int] = None",
+      "settings": "Optional[jobs.JobSettings] = None",
+      "trigger_details": "Optional[List[jobs.TriggerDetails]] = None",
+      "trigger_state": "Optional[jobs.TriggerStateProto] = None"
+    },
+    "jobs.BaseRun": {
+      "attempt_number": "Optional[int] = None",
+      "cleanup_duration": "Optional[int] = None",
+      "cluster_instance": "Optional[jobs.ClusterInstance] = None",
+      "cluster_spec": "Optional[jobs.ClusterSpec] = None",
+      "creator_user_name": "Optional[str] = None",
+      "deployment_id": "Optional[str] = None",
+      "description": "Optional[str] = None",
+      "duration_target": "Optional[str] = None",
+      "effective_performance_target": "Optional[jobs.PerformanceTarget] = None",
+      "effective_usage_policy_id": "Optional[str] = None",
+      "end_time": "Optional[int] = None",
+      "environment_variables": "Optional[List[jobs.JobEnvironmentVariables]] = None",
+      "execution_duration": "Optional[int] = None",
+      "git_source": "Optional[jobs.GitSource] = None",
+      "has_more": "Optional[bool] = None",
+      "job_clusters": "Optional[List[jobs.JobCluster]] = None",
+      "job_id": "Optional[int] = None",
+      "job_parameters": "Optional[List[jobs.JobParameter]] = None",
+      "job_run_id": "Optional[int] = None",
+      "number_in_job": "Optional[int] = None",
+      "original_attempt_run_id": "Optional[int] = None",
+      "overriding_parameters": "Optional[jobs.RunParameters] = None",
+      "queue_duration": "Optional[int] = None",
+      "repair_history": "Optional[List[jobs.RepairHistoryItem]] = None",
+      "run_duration": "Optional[int] = None",
+      "run_id": "Optional[int] = None",
+      "run_name": "Optional[str] = None",
+      "run_page_url": "Optional[str] = None",
+      "run_type": "Optional[jobs.RunType] = None",
+      "schedule": "Optional[jobs.CronSchedule] = None",
+      "setup_duration": "Optional[int] = None",
+      "start_time": "Optional[int] = None",
+      "state": "Optional[jobs.RunState] = None",
+      "status": "Optional[jobs.RunStatus] = None",
+      "tasks": "Optional[List[jobs.RunTask]] = None",
+      "trigger": "Optional[jobs.TriggerType] = None",
+      "trigger_info": "Optional[jobs.TriggerInfo] = None",
+      "version_id": "Optional[str] = None"
+    },
+    "jobs.CleanRoomTaskRunState": {
+      "life_cycle_state": "Optional[jobs.CleanRoomTaskRunLifeCycleState] = None",
+      "result_state": "Optional[jobs.CleanRoomTaskRunResultState] = None"
+    },
+    "jobs.CleanRoomsNotebookTask": {
+      "clean_room_name": "str",
+      "etag": "Optional[str] = None",
+      "notebook_base_parameters": "Optional[Dict[str, str]] = None",
+      "notebook_name": "str"
+    },
+    "jobs.CleanRoomsNotebookTaskCleanRoomsNotebookTaskOutput": {
+      "clean_room_job_run_state": "Optional[jobs.CleanRoomTaskRunState] = None",
+      "notebook_output": "Optional[jobs.NotebookOutput] = None",
+      "output_schema_info": "Optional[jobs.OutputSchemaInfo] = None"
+    },
+    "jobs.ClusterInstance": {
+      "cluster_id": "Optional[str] = None",
+      "spark_context_id": "Optional[str] = None"
+    },
+    "jobs.ClusterSpec": {
+      "existing_cluster_id": "Optional[str] = None",
+      "job_cluster_key": "Optional[str] = None",
+      "libraries": "Optional[List[compute.Library]] = None",
+      "new_cluster": "Optional[compute.ClusterSpec] = None"
+    },
+    "jobs.CompletedJob": {
+      "completion_time": "Optional[google.protobuf.timestamp_pb2.Timestamp] = None",
+      "job_id": "Optional[str] = None",
+      "run_id": "Optional[str] = None",
+      "termination_code": "Optional[jobs.TerminationCodeCode] = None",
+      "workspace_id": "Optional[str] = None"
+    },
+    "jobs.Compute": {
+      "hardware_accelerator": "Optional[compute.HardwareAcceleratorType] = None"
+    },
+    "jobs.ComputeConfig": {
+      "gpu_node_pool_id": "Optional[str] = None",
+      "gpu_type": "Optional[str] = None",
+      "num_gpus": "int"
+    },
+    "jobs.ComputeSpec": {
+      "accelerator_count": "int",
+      "accelerator_pool_id": "Optional[str] = None",
+      "accelerator_type": "jobs.ComputeSpecAcceleratorType",
+      "provisioned_capacity_id": "Optional[str] = None"
+    },
+    "jobs.ConditionTask": {
+      "left": "str",
+      "op": "jobs.ConditionTaskOp",
+      "right": "str"
+    },
+    "jobs.Continuous": {
+      "maintenance_window": "Optional[jobs.MaintenanceWindow] = None",
+      "pause_status": "Optional[jobs.PauseStatus] = None",
+      "task_retry_mode": "Optional[jobs.TaskRetryMode] = None"
+    },
+    "jobs.ContinuousTriggerConfiguration": {
+      "maintenance_window": "Optional[jobs.MaintenanceWindow] = None",
+      "task_retry_mode": "Optional[jobs.TaskRetryMode] = None"
+    },
+    "jobs.ContinuousTriggerState": {
+      "consecutive_failures": "Optional[int] = None",
+      "is_backing_off": "Optional[bool] = None",
+      "next_attempt_ms": "Optional[int] = None"
+    },
+    "jobs.CreateResponse": {
+      "job_id": "Optional[int] = None"
+    },
+    "jobs.CronSchedule": {
+      "pause_status": "Optional[jobs.PauseStatus] = None",
+      "quartz_cron_expression": "str",
+      "sql_condition": "Optional[jobs.SqlConditionConfiguration] = None",
+      "timezone_id": "str"
+    },
+    "jobs.CronTriggerConfiguration": {
+      "quartz_cron_expression": "str",
+      "timezone_id": "str"
+    },
+    "jobs.DashboardPageSnapshot": {
+      "page_display_name": "Optional[str] = None",
+      "widget_error_details": "Optional[List[jobs.WidgetErrorDetail]] = None"
+    },
+    "jobs.DashboardTask": {
+      "dashboard_id": "Optional[str] = None",
+      "filters": "Optional[Dict[str, str]] = None",
+      "subscription": "Optional[jobs.Subscription] = None",
+      "warehouse_id": "Optional[str] = None"
+    },
+    "jobs.DashboardTaskOutput": {
+      "page_snapshots": "Optional[List[jobs.DashboardPageSnapshot]] = None"
+    },
+    "jobs.DbtCloudJobRunStep": {
+      "index": "Optional[int] = None",
+      "logs": "Optional[str] = None",
+      "name": "Optional[str] = None",
+      "status": "Optional[jobs.DbtPlatformRunStatus] = None"
+    },
+    "jobs.DbtCloudTask": {
+      "connection_resource_name": "Optional[str] = None",
+      "dbt_cloud_job_id": "Optional[int] = None"
+    },
+    "jobs.DbtCloudTaskOutput": {
+      "dbt_cloud_job_run_id": "Optional[int] = None",
+      "dbt_cloud_job_run_output": "Optional[List[jobs.DbtCloudJobRunStep]] = None",
+      "dbt_cloud_job_run_url": "Optional[str] = None"
+    },
+    "jobs.DbtOutput": {
+      "artifacts_headers": "Optional[Dict[str, str]] = None",
+      "artifacts_link": "Optional[str] = None"
+    },
+    "jobs.DbtPlatformJobRunStep": {
+      "index": "Optional[int] = None",
+      "logs": "Optional[str] = None",
+      "logs_truncated": "Optional[bool] = None",
+      "name": "Optional[str] = None",
+      "name_truncated": "Optional[bool] = None",
+      "status": "Optional[jobs.DbtPlatformRunStatus] = None"
+    },
+    "jobs.DbtPlatformTask": {
+      "connection_resource_name": "Optional[str] = None",
+      "dbt_platform_job_id": "Optional[str] = None"
+    },
+    "jobs.DbtPlatformTaskOutput": {
+      "dbt_platform_job_run_id": "Optional[str] = None",
+      "dbt_platform_job_run_output": "Optional[List[jobs.DbtPlatformJobRunStep]] = None",
+      "dbt_platform_job_run_url": "Optional[str] = None",
+      "steps_truncated": "Optional[bool] = None"
+    },
+    "jobs.DbtTask": {
+      "catalog": "Optional[str] = None",
+      "commands": "List[str]",
+      "profiles_directory": "Optional[str] = None",
+      "project_directory": "Optional[str] = None",
+      "schema": "Optional[str] = None",
+      "source": "Optional[jobs.Source] = None",
+      "warehouse_id": "Optional[str] = None"
+    },
+    "jobs.DeltaTableSource": {
+      "input_column": "str",
+      "merge_key_columns": "Optional[List[str]] = None",
+      "table_name": "str"
+    },
+    "jobs.DeploymentSpec": {
+      "command_path": "Optional[str] = None",
+      "compute": "jobs.ComputeSpec",
+      "name": "Optional[str] = None"
+    },
+    "jobs.FileArrivalTriggerConfiguration": {
+      "min_time_between_triggers_seconds": "Optional[int] = None",
+      "url": "str",
+      "wait_after_last_change_seconds": "Optional[int] = None"
+    },
+    "jobs.FileArrivalTriggerState": {
+      "using_file_events": "Optional[bool] = None"
+    },
+    "jobs.ForEachStats": {
+      "error_message_stats": "Optional[List[jobs.ForEachTaskErrorMessageStats]] = None",
+      "task_run_stats": "Optional[jobs.ForEachTaskTaskRunStats] = None"
+    },
+    "jobs.ForEachTask": {
+      "concurrency": "Optional[int] = None",
+      "inputs": "str",
+      "task": "jobs.Task"
+    },
+    "jobs.ForEachTaskErrorMessageStats": {
+      "count": "Optional[int] = None",
+      "error_message": "Optional[str] = None",
+      "termination_category": "Optional[str] = None"
+    },
+    "jobs.ForEachTaskTaskRunStats": {
+      "active_iterations": "Optional[int] = None",
+      "completed_iterations": "Optional[int] = None",
+      "failed_iterations": "Optional[int] = None",
+      "scheduled_iterations": "Optional[int] = None",
+      "succeeded_iterations": "Optional[int] = None",
+      "total_iterations": "Optional[int] = None"
+    },
+    "jobs.GenAiComputeTask": {
+      "command": "Optional[str] = None",
+      "compute": "Optional[jobs.ComputeConfig] = None",
+      "dl_runtime_image": "str",
+      "mlflow_experiment_name": "Optional[str] = None",
+      "source": "Optional[jobs.Source] = None",
+      "training_script_path": "Optional[str] = None",
+      "yaml_parameters": "Optional[str] = None",
+      "yaml_parameters_file_path": "Optional[str] = None"
+    },
+    "jobs.GitSnapshot": {
+      "used_commit": "Optional[str] = None"
+    },
+    "jobs.GitSource": {
+      "git_branch": "Optional[str] = None",
+      "git_commit": "Optional[str] = None",
+      "git_provider": "jobs.GitProvider",
+      "git_snapshot": "Optional[jobs.GitSnapshot] = None",
+      "git_tag": "Optional[str] = None",
+      "git_url": "str",
+      "job_source": "Optional[jobs.JobSource] = None",
+      "sparse_checkout": "Optional[jobs.SparseCheckout] = None"
+    },
+    "jobs.IncrementalRefreshConfig": {
+      "archive_window_granularity": "Optional[jobs.RefreshGranularity] = None",
+      "archive_window_periods": "Optional[int] = None",
+      "detect_data_changes": "Optional[bool] = None",
+      "mode": "Optional[jobs.RefreshPolicyMode] = None",
+      "only_refresh_complete_periods": "Optional[bool] = None",
+      "refresh_window_granularity": "Optional[jobs.RefreshGranularity] = None",
+      "refresh_window_periods": "Optional[int] = None"
+    },
+    "jobs.Job": {
+      "created_time": "Optional[int] = None",
+      "creator_user_name": "Optional[str] = None",
+      "effective_budget_policy_id": "Optional[str] = None",
+      "effective_usage_policy_id": "Optional[str] = None",
+      "has_more": "Optional[bool] = None",
+      "job_id": "Optional[int] = None",
+      "next_page_token": "Optional[str] = None",
+      "run_as_user_name": "Optional[str] = None",
+      "settings": "Optional[jobs.JobSettings] = None",
+      "trigger_details": "Optional[List[jobs.TriggerDetails]] = None",
+      "trigger_state": "Optional[jobs.TriggerStateProto] = None"
+    },
+    "jobs.JobAccessControlRequest": {
+      "group_name": "Optional[str] = None",
+      "permission_level": "Optional[jobs.JobPermissionLevel] = None",
+      "service_principal_name": "Optional[str] = None",
+      "user_name": "Optional[str] = None"
+    },
+    "jobs.JobCluster": {
+      "job_cluster_key": "str",
+      "new_cluster": "Optional[compute.ClusterSpec] = None",
+      "serverless_compute": "Optional[jobs.JobClusterServerlessCompute] = None",
+      "serverless_compute_id": "Optional[str] = None"
+    },
+    "jobs.JobClusterServerlessCompute": {
+      "policy_id": "Optional[str] = None"
+    },
+    "jobs.JobCompletionTriggerConfiguration": {
+      "if_status": "Optional[jobs.JobCompletionTriggerConfigurationIfStatus] = None",
+      "jobs": "List[jobs.JobCompletionTriggerConfigurationMonitoredJob]"
+    },
+    "jobs.JobCompletionTriggerConfigurationMonitoredJob": {
+      "job_id": "Optional[str] = None",
+      "workspace_id": "str"
+    },
+    "jobs.JobCompletionTriggerRunInfoDetails": {
+      "completed_jobs": "Optional[List[jobs.CompletedJob]] = None"
+    },
+    "jobs.JobCompletionTriggerState": {
+      "monitored_job_states": "Optional[List[jobs.JobCompletionTriggerStateMonitoredJobState]] = None"
+    },
+    "jobs.JobCompletionTriggerStateMonitoredJobState": {
+      "has_seen_completion": "Optional[bool] = None",
+      "is_deleted": "Optional[bool] = None",
+      "job_id": "Optional[str] = None",
+      "last_seen_completion_time": "Optional[google.protobuf.timestamp_pb2.Timestamp] = None",
+      "last_seen_result": "Optional[jobs.TerminationCodeCode] = None",
+      "last_seen_run_id": "Optional[str] = None",
+      "latest_non_matching_result": "Optional[jobs.TerminationCodeCode] = None",
+      "workspace_id": "Optional[str] = None"
+    },
+    "jobs.JobDeployment": {
+      "deployment_id": "Optional[str] = None",
+      "kind": "jobs.JobDeploymentKind",
+      "metadata_file_path": "Optional[str] = None",
+      "version_id": "Optional[str] = None"
+    },
+    "jobs.JobEmailNotifications": {
+      "no_alert_for_skipped_runs": "Optional[bool] = None",
+      "on_duration_warning_threshold_exceeded": "Optional[List[str]] = None",
+      "on_failure": "Optional[List[str]] = None",
+      "on_maintenance_complete": "Optional[List[str]] = None",
+      "on_maintenance_start": "Optional[List[str]] = None",
+      "on_start": "Optional[List[str]] = None",
+      "on_streaming_backlog_exceeded": "Optional[List[str]] = None",
+      "on_success": "Optional[List[str]] = None"
+    },
+    "jobs.JobEnvironment": {
+      "environment_key": "str",
+      "spec": "Optional[compute.Environment] = None"
+    },
+    "jobs.JobEnvironmentVariables": {
+      "environment_variables_key": "str",
+      "spec": "Optional[jobs.JobEnvironmentVariablesSpec] = None"
+    },
+    "jobs.JobEnvironmentVariablesSpec": {
+      "files": "Optional[List[str]] = None",
+      "variables": "Optional[Dict[str, str]] = None"
+    },
+    "jobs.JobNotificationSettings": {
+      "no_alert_for_canceled_runs": "Optional[bool] = None",
+      "no_alert_for_skipped_runs": "Optional[bool] = None"
+    },
+    "jobs.JobParameter": {
+      "default": "Optional[str] = None",
+      "name": "Optional[str] = None",
+      "value": "Optional[str] = None"
+    },
+    "jobs.JobParameterDefinition": {
+      "default": "str",
+      "name": "str"
+    },
+    "jobs.JobRunAs": {
+      "group_name": "Optional[str] = None",
+      "service_principal_name": "Optional[str] = None",
+      "user_name": "Optional[str] = None"
+    },
+    "jobs.JobSettings": {
+      "budget_policy_id": "Optional[str] = None",
+      "continuous": "Optional[jobs.Continuous] = None",
+      "deployment": "Optional[jobs.JobDeployment] = None",
+      "description": "Optional[str] = None",
+      "duration_target": "Optional[str] = None",
+      "edit_mode": "Optional[jobs.JobEditMode] = None",
+      "email_notifications": "Optional[jobs.JobEmailNotifications] = None",
+      "environment_variables": "Optional[List[jobs.JobEnvironmentVariables]] = None",
+      "environments": "Optional[List[jobs.JobEnvironment]] = None",
+      "format": "Optional[jobs.Format] = None",
+      "git_source": "Optional[jobs.GitSource] = None",
+      "health": "Optional[jobs.JobsHealthRules] = None",
+      "job_clusters": "Optional[List[jobs.JobCluster]] = None",
+      "max_concurrent_runs": "Optional[int] = None",
+      "name": "Optional[str] = None",
+      "notification_settings": "Optional[jobs.JobNotificationSettings] = None",
+      "parameters": "Optional[List[jobs.JobParameterDefinition]] = None",
+      "parent_path": "Optional[str] = None",
+      "performance_target": "Optional[jobs.PerformanceTarget] = None",
+      "queue": "Optional[jobs.QueueSettings] = None",
+      "run_as": "Optional[jobs.JobRunAs] = None",
+      "schedule": "Optional[jobs.CronSchedule] = None",
+      "tags": "Optional[Dict[str, str]] = None",
+      "tasks": "Optional[List[jobs.Task]] = None",
+      "timeout_seconds": "Optional[int] = None",
+      "trigger": "Optional[jobs.TriggerSettings] = None",
+      "triggers": "Optional[List[jobs.TriggerConfiguration]] = None",
+      "usage_policy_id": "Optional[str] = None",
+      "webhook_notifications": "Optional[jobs.WebhookNotifications] = None"
+    },
+    "jobs.JobSource": {
+      "dirty_state": "Optional[jobs.JobSourceDirtyState] = None",
+      "import_from_git_branch": "str",
+      "job_config_path": "str"
+    },
+    "jobs.JobsHealthRule": {
+      "metric": "jobs.JobsHealthMetric",
+      "op": "jobs.JobsHealthOperator",
+      "value": "int"
+    },
+    "jobs.JobsHealthRules": {
+      "rules": "Optional[List[jobs.JobsHealthRule]] = None"
+    },
+    "jobs.MaintenanceWindow": {
+      "day_of_week": "jobs.DayOfWeek",
+      "start_hour": "int",
+      "timezone_id": "str"
+    },
+    "jobs.ModelTriggerConfiguration": {
+      "aliases": "Optional[List[str]] = None",
+      "condition": "jobs.ModelTriggerConfigurationCondition",
+      "min_time_between_triggers_seconds": "Optional[int] = None",
+      "securable_name": "Optional[str] = None",
+      "wait_after_last_change_seconds": "Optional[int] = None"
+    },
+    "jobs.ModelTriggerState": {},
+    "jobs.NotebookOutput": {
+      "result": "Optional[str] = None",
+      "truncated": "Optional[bool] = None"
+    },
+    "jobs.NotebookTask": {
+      "base_parameters": "Optional[Dict[str, str]] = None",
+      "notebook_path": "str",
+      "source": "Optional[jobs.Source] = None",
+      "warehouse_id": "Optional[str] = None"
+    },
+    "jobs.OutputSchemaInfo": {
+      "catalog_name": "Optional[str] = None",
+      "expiration_time": "Optional[int] = None",
+      "schema_name": "Optional[str] = None"
+    },
+    "jobs.PerTriggerState": {
+      "continuous": "Optional[jobs.ContinuousTriggerState] = None",
+      "file_arrival": "Optional[jobs.FileArrivalTriggerState] = None",
+      "job_completion": "Optional[jobs.JobCompletionTriggerState] = None",
+      "model": "Optional[jobs.ModelTriggerState] = None",
+      "pause_status": "Optional[jobs.PauseStatus] = None",
+      "periodic": "Optional[jobs.PeriodicTriggerState] = None",
+      "schedule": "Optional[jobs.ScheduleTriggerState] = None",
+      "sql_condition": "Optional[jobs.SqlConditionState] = None",
+      "table_update": "Optional[jobs.TableTriggerState] = None"
+    },
+    "jobs.PeriodicTriggerConfiguration": {
+      "interval": "int",
+      "unit": "jobs.PeriodicTriggerConfigurationTimeUnit"
+    },
+    "jobs.PeriodicTriggerState": {
+      "next_run_time": "Optional[int] = None"
+    },
+    "jobs.PipelineParams": {
+      "full_refresh": "Optional[bool] = None",
+      "full_refresh_selection": "Optional[List[str]] = None",
+      "refresh_flow_selection": "Optional[List[str]] = None",
+      "refresh_selection": "Optional[List[str]] = None",
+      "reset_checkpoint_selection": "Optional[List[str]] = None"
+    },
+    "jobs.PipelineTask": {
+      "full_refresh": "Optional[bool] = None",
+      "full_refresh_selection": "Optional[List[str]] = None",
+      "parameters": "Optional[Dict[str, str]] = None",
+      "pipeline_id": "str",
+      "refresh_flow_selection": "Optional[List[str]] = None",
+      "refresh_selection": "Optional[List[str]] = None",
+      "reset_checkpoint_selection": "Optional[List[str]] = None"
+    },
+    "jobs.PowerBiModel": {
+      "authentication_method": "Optional[jobs.AuthenticationMethod] = None",
+      "model_name": "Optional[str] = None",
+      "overwrite_existing": "Optional[bool] = None",
+      "storage_mode": "Optional[jobs.StorageMode] = None",
+      "workspace_name": "Optional[str] = None"
+    },
+    "jobs.PowerBiTable": {
+      "catalog": "Optional[str] = None",
+      "detect_data_changes_column": "Optional[str] = None",
+      "incremental_refresh_datetime_column": "Optional[str] = None",
+      "name": "Optional[str] = None",
+      "schema": "Optional[str] = None",
+      "storage_mode": "Optional[jobs.StorageMode] = None"
+    },
+    "jobs.PowerBiTask": {
+      "connection_resource_name": "Optional[str] = None",
+      "incremental_refresh_config": "Optional[jobs.IncrementalRefreshConfig] = None",
+      "power_bi_model": "Optional[jobs.PowerBiModel] = None",
+      "refresh_after_update": "Optional[bool] = None",
+      "tables": "Optional[List[jobs.PowerBiTable]] = None",
+      "warehouse_id": "Optional[str] = None"
+    },
+    "jobs.PythonOperatorTask": {
+      "main": "Optional[str] = None",
+      "parameters": "Optional[List[jobs.PythonOperatorTaskParameter]] = None"
+    },
+    "jobs.PythonOperatorTaskParameter": {
+      "name": "Optional[str] = None",
+      "value": "Optional[str] = None"
+    },
+    "jobs.PythonWheelTask": {
+      "entry_point": "str",
+      "named_parameters": "Optional[Dict[str, str]] = None",
+      "package_name": "str",
+      "parameters": "Optional[List[str]] = None"
+    },
+    "jobs.QualifiedName": {
+      "catalog": "Optional[str] = None",
+      "schema": "Optional[str] = None",
+      "table": "Optional[str] = None"
+    },
+    "jobs.QueueDetails": {
+      "code": "Optional[jobs.QueueDetailsCodeCode] = None",
+      "message": "Optional[str] = None"
+    },
+    "jobs.QueueSettings": {
+      "enabled": "bool"
+    },
+    "jobs.RepairHistoryItem": {
+      "effective_performance_target": "Optional[jobs.PerformanceTarget] = None",
+      "end_time": "Optional[int] = None",
+      "id": "Optional[int] = None",
+      "start_time": "Optional[int] = None",
+      "state": "Optional[jobs.RunState] = None",
+      "status": "Optional[jobs.RunStatus] = None",
+      "task_run_ids": "Optional[List[int]] = None",
+      "type": "Optional[jobs.RepairHistoryItemType] = None"
+    },
+    "jobs.ResolvedConditionTaskValues": {
+      "left": "Optional[str] = None",
+      "right": "Optional[str] = None"
+    },
+    "jobs.ResolvedDbtTaskValues": {
+      "commands": "Optional[List[str]] = None"
+    },
+    "jobs.ResolvedNotebookTaskValues": {
+      "base_parameters": "Optional[Dict[str, str]] = None"
+    },
+    "jobs.ResolvedParamPairValues": {
+      "parameters": "Optional[Dict[str, str]] = None"
+    },
+    "jobs.ResolvedPipelineTaskValues": {
+      "parameters": "Optional[Dict[str, str]] = None"
+    },
+    "jobs.ResolvedPythonWheelTaskValues": {
+      "named_parameters": "Optional[Dict[str, str]] = None",
+      "parameters": "Optional[List[str]] = None"
+    },
+    "jobs.ResolvedRunJobTaskValues": {
+      "job_parameters": "Optional[Dict[str, str]] = None",
+      "parameters": "Optional[Dict[str, str]] = None"
+    },
+    "jobs.ResolvedStringParamsValues": {
+      "parameters": "Optional[List[str]] = None"
+    },
+    "jobs.ResolvedValues": {
+      "ai_function_task": "Optional[jobs.ResolvedValuesAiFunctionTaskResolvedValues] = None",
+      "ai_runtime_task": "Optional[jobs.ResolvedValuesAiRuntimeTaskResolvedValues] = None",
+      "condition_task": "Optional[jobs.ResolvedConditionTaskValues] = None",
+      "dbt_task": "Optional[jobs.ResolvedDbtTaskValues] = None",
+      "notebook_task": "Optional[jobs.ResolvedNotebookTaskValues] = None",
+      "pipeline_task": "Optional[jobs.ResolvedPipelineTaskValues] = None",
+      "python_wheel_task": "Optional[jobs.ResolvedPythonWheelTaskValues] = None",
+      "run_job_task": "Optional[jobs.ResolvedRunJobTaskValues] = None",
+      "simulation_task": "Optional[jobs.ResolvedParamPairValues] = None",
+      "spark_jar_task": "Optional[jobs.ResolvedStringParamsValues] = None",
+      "spark_python_task": "Optional[jobs.ResolvedStringParamsValues] = None",
+      "spark_submit_task": "Optional[jobs.ResolvedStringParamsValues] = None",
+      "sql_task": "Optional[jobs.ResolvedParamPairValues] = None"
+    },
+    "jobs.ResolvedValuesAiFunctionTaskResolvedValues": {
+      "delta_table": "Optional[jobs.DeltaTableSource] = None"
+    },
+    "jobs.ResolvedValuesAiRuntimeTaskResolvedValues": {},
+    "jobs.Run": {
+      "attempt_number": "Optional[int] = None",
+      "cleanup_duration": "Optional[int] = None",
+      "cluster_instance": "Optional[jobs.ClusterInstance] = None",
+      "cluster_spec": "Optional[jobs.ClusterSpec] = None",
+      "creator_user_name": "Optional[str] = None",
+      "deployment_id": "Optional[str] = None",
+      "description": "Optional[str] = None",
+      "duration_target": "Optional[str] = None",
+      "effective_performance_target": "Optional[jobs.PerformanceTarget] = None",
+      "effective_usage_policy_id": "Optional[str] = None",
+      "end_time": "Optional[int] = None",
+      "environment_variables": "Optional[List[jobs.JobEnvironmentVariables]] = None",
+      "execution_duration": "Optional[int] = None",
+      "git_source": "Optional[jobs.GitSource] = None",
+      "has_more": "Optional[bool] = None",
+      "iterations": "Optional[List[jobs.RunTask]] = None",
+      "job_clusters": "Optional[List[jobs.JobCluster]] = None",
+      "job_id": "Optional[int] = None",
+      "job_parameters": "Optional[List[jobs.JobParameter]] = None",
+      "job_run_id": "Optional[int] = None",
+      "next_page_token": "Optional[str] = None",
+      "number_in_job": "Optional[int] = None",
+      "original_attempt_run_id": "Optional[int] = None",
+      "overriding_parameters": "Optional[jobs.RunParameters] = None",
+      "queue_duration": "Optional[int] = None",
+      "repair_history": "Optional[List[jobs.RepairHistoryItem]] = None",
+      "run_duration": "Optional[int] = None",
+      "run_id": "Optional[int] = None",
+      "run_name": "Optional[str] = None",
+      "run_page_url": "Optional[str] = None",
+      "run_type": "Optional[jobs.RunType] = None",
+      "schedule": "Optional[jobs.CronSchedule] = None",
+      "setup_duration": "Optional[int] = None",
+      "start_time": "Optional[int] = None",
+      "state": "Optional[jobs.RunState] = None",
+      "status": "Optional[jobs.RunStatus] = None",
+      "tasks": "Optional[List[jobs.RunTask]] = None",
+      "trigger": "Optional[jobs.TriggerType] = None",
+      "trigger_info": "Optional[jobs.TriggerInfo] = None",
+      "version_id": "Optional[str] = None"
+    },
+    "jobs.RunConditionTask": {
+      "left": "str",
+      "op": "jobs.ConditionTaskOp",
+      "outcome": "Optional[str] = None",
+      "right": "str"
+    },
+    "jobs.RunForEachTask": {
+      "concurrency": "Optional[int] = None",
+      "inputs": "str",
+      "stats": "Optional[jobs.ForEachStats] = None",
+      "task": "jobs.Task"
+    },
+    "jobs.RunJobOutput": {
+      "run_id": "Optional[int] = None"
+    },
+    "jobs.RunJobTask": {
+      "dbt_commands": "Optional[List[str]] = None",
+      "jar_params": "Optional[List[str]] = None",
+      "job_id": "int",
+      "job_parameters": "Optional[Dict[str, str]] = None",
+      "notebook_params": "Optional[Dict[str, str]] = None",
+      "pipeline_params": "Optional[jobs.PipelineParams] = None",
+      "python_named_params": "Optional[Dict[str, str]] = None",
+      "python_params": "Optional[List[str]] = None",
+      "spark_submit_params": "Optional[List[str]] = None",
+      "sql_params": "Optional[Dict[str, str]] = None"
+    },
+    "jobs.RunOutput": {
+      "ai_function_task_output": "Optional[jobs.AiFunctionTaskOutput] = None",
+      "ai_runtime_task_output": "Optional[jobs.AiRuntimeTaskOutput] = None",
+      "alert_output": "Optional[jobs.AlertTaskOutput] = None",
+      "clean_rooms_notebook_output": "Optional[jobs.CleanRoomsNotebookTaskCleanRoomsNotebookTaskOutput] = None",
+      "dashboard_output": "Optional[jobs.DashboardTaskOutput] = None",
+      "dbt_cloud_output": "Optional[jobs.DbtCloudTaskOutput] = None",
+      "dbt_output": "Optional[jobs.DbtOutput] = None",
+      "dbt_platform_output": "Optional[jobs.DbtPlatformTaskOutput] = None",
+      "error": "Optional[str] = None",
+      "error_trace": "Optional[str] = None",
+      "info": "Optional[str] = None",
+      "logs": "Optional[str] = None",
+      "logs_truncated": "Optional[bool] = None",
+      "metadata": "Optional[jobs.Run] = None",
+      "notebook_output": "Optional[jobs.NotebookOutput] = None",
+      "run_job_output": "Optional[jobs.RunJobOutput] = None",
+      "sql_output": "Optional[jobs.SqlOutput] = None"
+    },
+    "jobs.RunParameters": {
+      "dbt_commands": "Optional[List[str]] = None",
+      "jar_params": "Optional[List[str]] = None",
+      "notebook_params": "Optional[Dict[str, str]] = None",
+      "pipeline_params": "Optional[jobs.PipelineParams] = None",
+      "python_named_params": "Optional[Dict[str, str]] = None",
+      "python_params": "Optional[List[str]] = None",
+      "spark_submit_params": "Optional[List[str]] = None",
+      "sql_params": "Optional[Dict[str, str]] = None"
+    },
+    "jobs.RunState": {
+      "life_cycle_state": "Optional[jobs.RunLifeCycleState] = None",
+      "queue_reason": "Optional[str] = None",
+      "result_state": "Optional[jobs.RunResultState] = None",
+      "state_message": "Optional[str] = None",
+      "user_cancelled_or_timedout": "Optional[bool] = None"
+    },
+    "jobs.RunStatus": {
+      "queue_details": "Optional[jobs.QueueDetails] = None",
+      "state": "Optional[jobs.RunLifecycleStateV2State] = None",
+      "termination_details": "Optional[jobs.TerminationDetails] = None"
+    },
+    "jobs.RunTask": {
+      "ai_function_task": "Optional[jobs.AiFunctionTask] = None",
+      "ai_runtime_task": "Optional[jobs.AiRuntimeTask] = None",
+      "alert_task": "Optional[jobs.AlertTask] = None",
+      "attempt_number": "Optional[int] = None",
+      "clean_rooms_notebook_task": "Optional[jobs.CleanRoomsNotebookTask] = None",
+      "cleanup_duration": "Optional[int] = None",
+      "cluster_instance": "Optional[jobs.ClusterInstance] = None",
+      "compute": "Optional[jobs.Compute] = None",
+      "condition_task": "Optional[jobs.RunConditionTask] = None",
+      "dashboard_task": "Optional[jobs.DashboardTask] = None",
+      "dbt_cloud_task": "Optional[jobs.DbtCloudTask] = None",
+      "dbt_platform_task": "Optional[jobs.DbtPlatformTask] = None",
+      "dbt_task": "Optional[jobs.DbtTask] = None",
+      "depends_on": "Optional[List[jobs.TaskDependency]] = None",
+      "description": "Optional[str] = None",
+      "disable_auto_optimization": "Optional[bool] = None",
+      "disabled": "Optional[bool] = None",
+      "effective_performance_target": "Optional[jobs.PerformanceTarget] = None",
+      "email_notifications": "Optional[jobs.JobEmailNotifications] = None",
+      "end_time": "Optional[int] = None",
+      "environment_key": "Optional[str] = None",
+      "environment_variables_key": "Optional[str] = None",
+      "execution_duration": "Optional[int] = None",
+      "existing_cluster_id": "Optional[str] = None",
+      "for_each_task": "Optional[jobs.RunForEachTask] = None",
+      "gen_ai_compute_task": "Optional[jobs.GenAiComputeTask] = None",
+      "git_source": "Optional[jobs.GitSource] = None",
+      "job_cluster_key": "Optional[str] = None",
+      "libraries": "Optional[List[compute.Library]] = None",
+      "max_retries": "Optional[int] = None",
+      "min_retry_interval_millis": "Optional[int] = None",
+      "new_cluster": "Optional[compute.ClusterSpec] = None",
+      "notebook_task": "Optional[jobs.NotebookTask] = None",
+      "notification_settings": "Optional[jobs.TaskNotificationSettings] = None",
+      "pipeline_task": "Optional[jobs.PipelineTask] = None",
+      "power_bi_task": "Optional[jobs.PowerBiTask] = None",
+      "python_operator_task": "Optional[jobs.PythonOperatorTask] = None",
+      "python_wheel_task": "Optional[jobs.PythonWheelTask] = None",
+      "queue_duration": "Optional[int] = None",
+      "resolved_values": "Optional[jobs.ResolvedValues] = None",
+      "retry_on_timeout": "Optional[bool] = None",
+      "run_duration": "Optional[int] = None",
+      "run_id": "Optional[int] = None",
+      "run_if": "Optional[jobs.RunIf] = None",
+      "run_job_task": "Optional[jobs.RunJobTask] = None",
+      "run_page_url": "Optional[str] = None",
+      "setup_duration": "Optional[int] = None",
+      "spark_jar_task": "Optional[jobs.SparkJarTask] = None",
+      "spark_python_task": "Optional[jobs.SparkPythonTask] = None",
+      "spark_submit_task": "Optional[jobs.SparkSubmitTask] = None",
+      "sql_task": "Optional[jobs.SqlTask] = None",
+      "start_time": "Optional[int] = None",
+      "state": "Optional[jobs.RunState] = None",
+      "status": "Optional[jobs.RunStatus] = None",
+      "task_key": "str",
+      "timeout_seconds": "Optional[int] = None",
+      "webhook_notifications": "Optional[jobs.WebhookNotifications] = None"
+    },
+    "jobs.ScheduleTriggerState": {},
+    "jobs.SparkJarTask": {
+      "jar_uri": "Optional[str] = None",
+      "main_class_name": "Optional[str] = None",
+      "parameters": "Optional[List[str]] = None",
+      "run_as_repl": "Optional[bool] = None"
+    },
+    "jobs.SparkPythonTask": {
+      "parameters": "Optional[List[str]] = None",
+      "python_file": "str",
+      "source": "Optional[jobs.Source] = None"
+    },
+    "jobs.SparkSubmitTask": {
+      "parameters": "Optional[List[str]] = None"
+    },
+    "jobs.SparseCheckout": {
+      "patterns": "Optional[List[str]] = None"
+    },
+    "jobs.SqlAlertOutput": {
+      "alert_state": "Optional[jobs.SqlAlertState] = None",
+      "output_link": "Optional[str] = None",
+      "query_text": "Optional[str] = None",
+      "sql_statements": "Optional[List[jobs.SqlStatementOutput]] = None",
+      "warehouse_id": "Optional[str] = None"
+    },
+    "jobs.SqlConditionConfiguration": {
+      "file": "Optional[jobs.SqlConditionFile] = None",
+      "sql_query_id": "Optional[str] = None",
+      "trigger_mode": "Optional[jobs.SqlConditionTriggerMode] = None",
+      "warehouse_id": "str"
+    },
+    "jobs.SqlConditionFile": {
+      "path": "str",
+      "source": "Optional[jobs.Source] = None"
+    },
+    "jobs.SqlConditionRunInfoDetails": {
+      "condition_evaluation_satisfied": "Optional[bool] = None",
+      "condition_evaluation_sql_session_id": "Optional[str] = None",
+      "condition_evaluation_sql_statement_id": "Optional[str] = None"
+    },
+    "jobs.SqlConditionState": {
+      "latest_condition_evaluation_satisfied": "Optional[bool] = None",
+      "latest_condition_evaluation_sql_session_id": "Optional[str] = None",
+      "latest_condition_evaluation_sql_statement_id": "Optional[str] = None"
+    },
+    "jobs.SqlDashboardOutput": {
+      "warehouse_id": "Optional[str] = None",
+      "widgets": "Optional[List[jobs.SqlDashboardWidgetOutput]] = None"
+    },
+    "jobs.SqlDashboardWidgetOutput": {
+      "end_time": "Optional[int] = None",
+      "error": "Optional[jobs.SqlOutputError] = None",
+      "output_link": "Optional[str] = None",
+      "start_time": "Optional[int] = None",
+      "status": "Optional[jobs.SqlDashboardWidgetOutputStatus] = None",
+      "widget_id": "Optional[str] = None",
+      "widget_title": "Optional[str] = None"
+    },
+    "jobs.SqlOutput": {
+      "alert_output": "Optional[jobs.SqlAlertOutput] = None",
+      "dashboard_output": "Optional[jobs.SqlDashboardOutput] = None",
+      "file_output": "Optional[jobs.SqlTaskSqlFileOutput] = None",
+      "query_output": "Optional[jobs.SqlQueryOutput] = None"
+    },
+    "jobs.SqlOutputError": {
+      "message": "Optional[str] = None"
+    },
+    "jobs.SqlQueryOutput": {
+      "endpoint_id": "Optional[str] = None",
+      "output_link": "Optional[str] = None",
+      "query_text": "Optional[str] = None",
+      "sql_statements": "Optional[List[jobs.SqlStatementOutput]] = None",
+      "warehouse_id": "Optional[str] = None"
+    },
+    "jobs.SqlStatementOutput": {
+      "lookup_key": "Optional[str] = None"
+    },
+    "jobs.SqlStatementQueryResult": {
+      "columns": "Optional[List[jobs.SqlStatementQueryResultColumn]] = None",
+      "rows": "Optional[List[jobs.SqlStatementQueryResultRow]] = None",
+      "truncated": "Optional[bool] = None"
+    },
+    "jobs.SqlStatementQueryResultColumn": {
+      "name": "Optional[str] = None"
+    },
+    "jobs.SqlStatementQueryResultRow": {
+      "values": "Optional[List[jobs.SqlStatementQueryResultRowRowValue]] = None"
+    },
+    "jobs.SqlStatementQueryResultRowRowValue": {
+      "string_value": "Optional[str] = None"
+    },
+    "jobs.SqlTask": {
+      "alert": "Optional[jobs.SqlTaskAlert] = None",
+      "dashboard": "Optional[jobs.SqlTaskDashboard] = None",
+      "file": "Optional[jobs.SqlTaskFile] = None",
+      "parameters": "Optional[Dict[str, str]] = None",
+      "query": "Optional[jobs.SqlTaskQuery] = None",
+      "warehouse_id": "str"
+    },
+    "jobs.SqlTaskAlert": {
+      "alert_id": "str",
+      "pause_subscriptions": "Optional[bool] = None",
+      "subscriptions": "Optional[List[jobs.SqlTaskSubscription]] = None"
+    },
+    "jobs.SqlTaskDashboard": {
+      "custom_subject": "Optional[str] = None",
+      "dashboard_id": "str",
+      "pause_subscriptions": "Optional[bool] = None",
+      "subscriptions": "Optional[List[jobs.SqlTaskSubscription]] = None"
+    },
+    "jobs.SqlTaskFile": {
+      "path": "str",
+      "source": "Optional[jobs.Source] = None"
+    },
+    "jobs.SqlTaskQuery": {
+      "query_id": "str"
+    },
+    "jobs.SqlTaskSqlFileOutput": {
+      "query_result": "Optional[jobs.SqlStatementQueryResult] = None",
+      "query_text": "Optional[str] = None",
+      "sql_statements": "Optional[List[jobs.SqlStatementOutput]] = None",
+      "warehouse_id": "Optional[str] = None"
+    },
+    "jobs.SqlTaskSubscription": {
+      "destination_id": "Optional[str] = None",
+      "user_name": "Optional[str] = None"
+    },
+    "jobs.SubmitTask": {
+      "ai_function_task": "Optional[jobs.AiFunctionTask] = None",
+      "ai_runtime_task": "Optional[jobs.AiRuntimeTask] = None",
+      "alert_task": "Optional[jobs.AlertTask] = None",
+      "clean_rooms_notebook_task": "Optional[jobs.CleanRoomsNotebookTask] = None",
+      "compute": "Optional[jobs.Compute] = None",
+      "condition_task": "Optional[jobs.ConditionTask] = None",
+      "dashboard_task": "Optional[jobs.DashboardTask] = None",
+      "dbt_cloud_task": "Optional[jobs.DbtCloudTask] = None",
+      "dbt_platform_task": "Optional[jobs.DbtPlatformTask] = None",
+      "dbt_task": "Optional[jobs.DbtTask] = None",
+      "depends_on": "Optional[List[jobs.TaskDependency]] = None",
+      "description": "Optional[str] = None",
+      "disable_auto_optimization": "Optional[bool] = None",
+      "disabled": "Optional[bool] = None",
+      "email_notifications": "Optional[jobs.JobEmailNotifications] = None",
+      "environment_key": "Optional[str] = None",
+      "environment_variables_key": "Optional[str] = None",
+      "existing_cluster_id": "Optional[str] = None",
+      "for_each_task": "Optional[jobs.ForEachTask] = None",
+      "gen_ai_compute_task": "Optional[jobs.GenAiComputeTask] = None",
+      "health": "Optional[jobs.JobsHealthRules] = None",
+      "libraries": "Optional[List[compute.Library]] = None",
+      "max_retries": "Optional[int] = None",
+      "min_retry_interval_millis": "Optional[int] = None",
+      "new_cluster": "Optional[compute.ClusterSpec] = None",
+      "notebook_task": "Optional[jobs.NotebookTask] = None",
+      "notification_settings": "Optional[jobs.TaskNotificationSettings] = None",
+      "pipeline_task": "Optional[jobs.PipelineTask] = None",
+      "power_bi_task": "Optional[jobs.PowerBiTask] = None",
+      "python_operator_task": "Optional[jobs.PythonOperatorTask] = None",
+      "python_wheel_task": "Optional[jobs.PythonWheelTask] = None",
+      "retry_on_timeout": "Optional[bool] = None",
+      "run_if": "Optional[jobs.RunIf] = None",
+      "run_job_task": "Optional[jobs.RunJobTask] = None",
+      "spark_jar_task": "Optional[jobs.SparkJarTask] = None",
+      "spark_python_task": "Optional[jobs.SparkPythonTask] = None",
+      "spark_submit_task": "Optional[jobs.SparkSubmitTask] = None",
+      "sql_task": "Optional[jobs.SqlTask] = None",
+      "task_key": "str",
+      "timeout_seconds": "Optional[int] = None",
+      "webhook_notifications": "Optional[jobs.WebhookNotifications] = None"
+    },
+    "jobs.Subscription": {
+      "attachment": "Optional[jobs.SubscriptionAttachment] = None",
+      "custom_subject": "Optional[str] = None",
+      "paused": "Optional[bool] = None",
+      "subscribers": "Optional[List[jobs.SubscriptionSubscriber]] = None"
+    },
+    "jobs.SubscriptionAttachment": {
+      "data_attachment": "Optional[jobs.SubscriptionAttachmentDataAttachment] = None",
+      "page_attachment": "Optional[jobs.SubscriptionAttachmentPageAttachment] = None"
+    },
+    "jobs.SubscriptionAttachmentDataAttachment": {
+      "file_format": "jobs.SubscriptionAttachmentDataAttachmentFileFormat",
+      "include_applied_filters": "Optional[bool] = None",
+      "widgets": "List[jobs.SubscriptionAttachmentDataAttachmentWidget]"
+    },
+    "jobs.SubscriptionAttachmentDataAttachmentWidget": {
+      "page_id": "str",
+      "widget_id": "str"
+    },
+    "jobs.SubscriptionAttachmentPageAttachment": {
+      "page_ids": "Optional[List[str]] = None",
+      "page_selection": "Optional[jobs.SubscriptionAttachmentPageAttachmentPageSelection] = None"
+    },
+    "jobs.SubscriptionSubscriber": {
+      "destination_id": "Optional[str] = None",
+      "user_name": "Optional[str] = None"
+    },
+    "jobs.TableState": {
+      "has_seen_updates": "Optional[bool] = None",
+      "table_name": "Optional[str] = None"
+    },
+    "jobs.TableTriggerState": {
+      "last_seen_table_states": "Optional[List[jobs.TableState]] = None",
+      "using_scalable_monitoring": "Optional[bool] = None"
+    },
+    "jobs.TableUpdateTriggerConfiguration": {
+      "condition": "Optional[jobs.Condition] = None",
+      "min_time_between_triggers_seconds": "Optional[int] = None",
+      "table_names": "List[str]",
+      "wait_after_last_change_seconds": "Optional[int] = None"
+    },
+    "jobs.Task": {
+      "ai_function_task": "Optional[jobs.AiFunctionTask] = None",
+      "ai_runtime_task": "Optional[jobs.AiRuntimeTask] = None",
+      "alert_task": "Optional[jobs.AlertTask] = None",
+      "clean_rooms_notebook_task": "Optional[jobs.CleanRoomsNotebookTask] = None",
+      "compute": "Optional[jobs.Compute] = None",
+      "condition_task": "Optional[jobs.ConditionTask] = None",
+      "dashboard_task": "Optional[jobs.DashboardTask] = None",
+      "dbt_cloud_task": "Optional[jobs.DbtCloudTask] = None",
+      "dbt_platform_task": "Optional[jobs.DbtPlatformTask] = None",
+      "dbt_task": "Optional[jobs.DbtTask] = None",
+      "depends_on": "Optional[List[jobs.TaskDependency]] = None",
+      "description": "Optional[str] = None",
+      "disable_auto_optimization": "Optional[bool] = None",
+      "disabled": "Optional[bool] = None",
+      "email_notifications": "Optional[jobs.TaskEmailNotifications] = None",
+      "environment_key": "Optional[str] = None",
+      "environment_variables_key": "Optional[str] = None",
+      "existing_cluster_id": "Optional[str] = None",
+      "for_each_task": "Optional[jobs.ForEachTask] = None",
+      "gen_ai_compute_task": "Optional[jobs.GenAiComputeTask] = None",
+      "health": "Optional[jobs.JobsHealthRules] = None",
+      "job_cluster_key": "Optional[str] = None",
+      "libraries": "Optional[List[compute.Library]] = None",
+      "max_retries": "Optional[int] = None",
+      "min_retry_interval_millis": "Optional[int] = None",
+      "new_cluster": "Optional[compute.ClusterSpec] = None",
+      "notebook_task": "Optional[jobs.NotebookTask] = None",
+      "notification_settings": "Optional[jobs.TaskNotificationSettings] = None",
+      "pipeline_task": "Optional[jobs.PipelineTask] = None",
+      "power_bi_task": "Optional[jobs.PowerBiTask] = None",
+      "python_operator_task": "Optional[jobs.PythonOperatorTask] = None",
+      "python_wheel_task": "Optional[jobs.PythonWheelTask] = None",
+      "retry_on_timeout": "Optional[bool] = None",
+      "run_if": "Optional[jobs.RunIf] = None",
+      "run_job_task": "Optional[jobs.RunJobTask] = None",
+      "spark_jar_task": "Optional[jobs.SparkJarTask] = None",
+      "spark_python_task": "Optional[jobs.SparkPythonTask] = None",
+      "spark_submit_task": "Optional[jobs.SparkSubmitTask] = None",
+      "sql_task": "Optional[jobs.SqlTask] = None",
+      "task_key": "str",
+      "timeout_seconds": "Optional[int] = None",
+      "webhook_notifications": "Optional[jobs.WebhookNotifications] = None"
+    },
+    "jobs.TaskDependency": {
+      "outcome": "Optional[str] = None",
+      "task_key": "str"
+    },
+    "jobs.TaskEmailNotifications": {
+      "no_alert_for_skipped_runs": "Optional[bool] = None",
+      "on_duration_warning_threshold_exceeded": "Optional[List[str]] = None",
+      "on_failure": "Optional[List[str]] = None",
+      "on_maintenance_complete": "Optional[List[str]] = None",
+      "on_maintenance_start": "Optional[List[str]] = None",
+      "on_start": "Optional[List[str]] = None",
+      "on_streaming_backlog_exceeded": "Optional[List[str]] = None",
+      "on_success": "Optional[List[str]] = None"
+    },
+    "jobs.TaskNotificationSettings": {
+      "alert_on_last_attempt": "Optional[bool] = None",
+      "no_alert_for_canceled_runs": "Optional[bool] = None",
+      "no_alert_for_skipped_runs": "Optional[bool] = None"
+    },
+    "jobs.TerminationDetails": {
+      "code": "Optional[jobs.TerminationCodeCode] = None",
+      "message": "Optional[str] = None",
+      "type": "Optional[jobs.TerminationTypeType] = None"
+    },
+    "jobs.TriggerConfiguration": {
+      "continuous": "Optional[jobs.ContinuousTriggerConfiguration] = None",
+      "file_arrival": "Optional[jobs.FileArrivalTriggerConfiguration] = None",
+      "job_completion": "Optional[jobs.JobCompletionTriggerConfiguration] = None",
+      "model": "Optional[jobs.ModelTriggerConfiguration] = None",
+      "overrides": "Optional[jobs.TriggerConfigurationOverrides] = None",
+      "pause_status": "Optional[jobs.PauseStatus] = None",
+      "periodic": "Optional[jobs.PeriodicTriggerConfiguration] = None",
+      "schedule": "Optional[jobs.CronTriggerConfiguration] = None",
+      "sql_condition": "Optional[jobs.SqlConditionConfiguration] = None",
+      "table_update": "Optional[jobs.TableUpdateTriggerConfiguration] = None"
+    },
+    "jobs.TriggerConfigurationOverrides": {
+      "job_parameters": "Optional[Dict[str, str]] = None"
+    },
+    "jobs.TriggerDetails": {
+      "history": "Optional[jobs.TriggerHistory] = None",
+      "state": "Optional[jobs.PerTriggerState] = None"
+    },
+    "jobs.TriggerEvaluation": {
+      "description": "Optional[str] = None",
+      "run_id": "Optional[int] = None",
+      "timestamp": "Optional[int] = None"
+    },
+    "jobs.TriggerHistory": {
+      "last_failed": "Optional[jobs.TriggerEvaluation] = None",
+      "last_not_triggered": "Optional[jobs.TriggerEvaluation] = None",
+      "last_triggered": "Optional[jobs.TriggerEvaluation] = None"
+    },
+    "jobs.TriggerInfo": {
+      "job_completion": "Optional[jobs.JobCompletionTriggerRunInfoDetails] = None",
+      "run_id": "Optional[int] = None",
+      "sql_condition": "Optional[jobs.SqlConditionRunInfoDetails] = None"
+    },
+    "jobs.TriggerSettings": {
+      "file_arrival": "Optional[jobs.FileArrivalTriggerConfiguration] = None",
+      "job_completion": "Optional[jobs.JobCompletionTriggerConfiguration] = None",
+      "model": "Optional[jobs.ModelTriggerConfiguration] = None",
+      "pause_status": "Optional[jobs.PauseStatus] = None",
+      "periodic": "Optional[jobs.PeriodicTriggerConfiguration] = None",
+      "sql_condition": "Optional[jobs.SqlConditionConfiguration] = None",
+      "table_update": "Optional[jobs.TableUpdateTriggerConfiguration] = None"
+    },
+    "jobs.TriggerStateProto": {
+      "file_arrival": "Optional[jobs.FileArrivalTriggerState] = None",
+      "job_completion": "Optional[jobs.JobCompletionTriggerState] = None",
+      "pause_status": "Optional[jobs.PauseStatus] = None",
+      "sql_condition": "Optional[jobs.SqlConditionState] = None",
+      "table": "Optional[jobs.TableTriggerState] = None"
+    },
+    "jobs.VolumeSource": {
+      "volume_path": "str"
+    },
+    "jobs.Webhook": {
+      "id": "str"
+    },
+    "jobs.WebhookNotifications": {
+      "on_duration_warning_threshold_exceeded": "Optional[List[jobs.Webhook]] = None",
+      "on_failure": "Optional[List[jobs.Webhook]] = None",
+      "on_maintenance_complete": "Optional[List[jobs.Webhook]] = None",
+      "on_maintenance_start": "Optional[List[jobs.Webhook]] = None",
+      "on_start": "Optional[List[jobs.Webhook]] = None",
+      "on_streaming_backlog_exceeded": "Optional[List[jobs.Webhook]] = None",
+      "on_success": "Optional[List[jobs.Webhook]] = None"
+    },
+    "jobs.WidgetErrorDetail": {
+      "message": "Optional[str] = None"
+    }
+  },
+  "sdk": "0.180.0"
+}

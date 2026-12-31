@@ -20,6 +20,8 @@ uv run --locked --offline python -m pytest -q tests/test_getting_started.py
   scope and cover both success and failure cases.
 - For an API change, update the [manual](docs/README.md), the supported API
   list in the [README](README.md) and a [runnable example](examples/api_jobs.py).
+- Follow the [coverage guide](docs/guides/coverage/README.md) to update the
+  SDK inventory and exercise each new route.
 - Open a focused pull request describing the behaviour and the checks you ran.
   CI runs the offline suite and verifies that the built wheel installs with pip.
 

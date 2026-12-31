@@ -1,0 +1,140 @@
+{
+  "catalogs.create": {
+    "method": "POST",
+    "path": "/api/2.1/unity-catalog/catalogs",
+    "parameters": [
+      "name"
+    ],
+    "response": "CatalogInfo",
+    "limitations": "Simple lowercase managed catalog names only."
+  },
+  "catalogs.get": {
+    "method": "GET",
+    "path": "/api/2.1/unity-catalog/catalogs/{name}",
+    "parameters": [
+      "name"
+    ],
+    "response": "CatalogInfo",
+    "limitations": "Only locally created catalogs."
+  },
+  "jobs.cancel_run": {
+    "method": "POST",
+    "path": "/api/2.2/jobs/runs/cancel",
+    "parameters": [
+      "run_id"
+    ],
+    "response": "Wait",
+    "limitations": "Immediate cancellation of nonterminal runs."
+  },
+  "jobs.create": {
+    "method": "POST",
+    "path": "/api/2.2/jobs/create",
+    "parameters": [
+      "name",
+      "tasks"
+    ],
+    "response": "CreateResponse",
+    "limitations": "Name and task definitions only. Task code never runs."
+  },
+  "jobs.delete": {
+    "method": "POST",
+    "path": "/api/2.2/jobs/delete",
+    "parameters": [
+      "job_id"
+    ],
+    "response": "NoneType",
+    "limitations": "Deletes the definition only."
+  },
+  "jobs.get": {
+    "method": "GET",
+    "path": "/api/2.2/jobs/get",
+    "parameters": [
+      "job_id"
+    ],
+    "response": "Job",
+    "limitations": "Local settings without task pagination."
+  },
+  "jobs.get_run": {
+    "method": "GET",
+    "path": "/api/2.2/jobs/runs/get",
+    "parameters": [
+      "run_id"
+    ],
+    "response": "Run",
+    "limitations": "No history or resolved values."
+  },
+  "jobs.get_run_output": {
+    "method": "GET",
+    "path": "/api/2.2/jobs/runs/get-output",
+    "parameters": [
+      "run_id"
+    ],
+    "response": "RunOutput",
+    "limitations": "Configured notebook strings for successful runs only."
+  },
+  "jobs.list": {
+    "method": "GET",
+    "path": "/api/2.2/jobs/list",
+    "parameters": [
+      "limit",
+      "name",
+      "page_token"
+    ],
+    "response": "BaseJob",
+    "limitations": "Name summaries only. Numeric offsets and limits from 1 to 100."
+  },
+  "jobs.list_runs": {
+    "method": "GET",
+    "path": "/api/2.2/jobs/runs/list",
+    "parameters": [
+      "job_id",
+      "limit",
+      "page_token"
+    ],
+    "response": "BaseRun",
+    "limitations": "Newest first. Numeric offsets and limits from 1 to 100."
+  },
+  "jobs.reset": {
+    "method": "POST",
+    "path": "/api/2.2/jobs/reset",
+    "parameters": [
+      "job_id",
+      "new_settings"
+    ],
+    "response": "NoneType",
+    "limitations": "Replace settings with a name and optional tasks."
+  },
+  "jobs.run_now": {
+    "method": "POST",
+    "path": "/api/2.2/jobs/run-now",
+    "parameters": [
+      "idempotency_token",
+      "job_id",
+      "job_parameters",
+      "notebook_params"
+    ],
+    "response": "Wait",
+    "limitations": "Pending until configured or canceled. String parameters only."
+  },
+  "jobs.submit": {
+    "method": "POST",
+    "path": "/api/2.2/jobs/runs/submit",
+    "parameters": [
+      "idempotency_token",
+      "run_name",
+      "tasks"
+    ],
+    "response": "Wait",
+    "limitations": "One task per submission. No reusable job or task execution."
+  },
+  "jobs.update": {
+    "method": "POST",
+    "path": "/api/2.2/jobs/update",
+    "parameters": [
+      "job_id",
+      "new_settings"
+    ],
+    "response": "NoneType",
+    "limitations": "Merge names and tasks by task key. No field removal."
+  }
+}

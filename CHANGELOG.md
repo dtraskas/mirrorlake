@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.0.2
+
+### Added
+
+- Submit a one-time task without creating a job definition.
+- List runs by job with automatic pagination and retrieve simulated notebook output.
+- Check SDK compatibility against a pinned baseline and monitor new stable SDK releases.
+
 ## [0.0.1](https://github.com/dtraskas/mirrorlake/releases/tag/v0.0.1) — 2026-12-30
 
 The first MirrorLake release supports offline tests with the official

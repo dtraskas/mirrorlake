@@ -6,7 +6,7 @@
 - [Offline route coverage](guides/coverage/README.md) checks unsupported requests alongside a registered route.
 - [Unity Catalog catalogs](api/unity-catalog/catalogs/README.md) shows how to create and read a standard catalog.
 - [Jobs](api/jobs/README.md) covers local job definitions.
-- [Job runs](api/jobs/runs/README.md) explains local IDs, simulated outcomes and cancellation.
+- [Job runs](api/jobs/runs/README.md) covers one-time submissions, simulated outcomes, paginated listings and notebook output.
 - [CI and packaging](guides/packaging/README.md) covers wheel installation and PyPI releases.
 
 ## Completing an API change

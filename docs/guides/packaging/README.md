@@ -1,14 +1,17 @@
 # CI and PyPI releases
 
-[v0.0.1](https://github.com/dtraskas/mirrorlake/releases/tag/v0.0.1) is distributed
-through GitHub Releases only. Its release workflow runs verification and skips
-the PyPI upload. The PyPI setup below applies to subsequent releases.
+MirrorLake v0.0.1 and v0.0.2 use [GitHub Releases](https://github.com/dtraskas/mirrorlake/releases)
+exclusively. The release workflow verifies both versions and skips the PyPI
+upload. The PyPI setup below applies to later releases.
 
 [CI](../../../.github/workflows/ci.yml) runs on branch pushes and pull requests.
 It runs the offline tests on Python 3.11–3.14, including the manual link and
 example checks. No Databricks credentials are needed. A separate job builds a
 source distribution and wheel, checks the archives and installs the wheel
 with pip in a fresh environment.
+
+See the [SDK compatibility checks](../coverage/README.md) for the pinned
+baseline and the offline comparison command.
 
 ## Try the package locally
 
@@ -50,8 +53,10 @@ Use a tag matching the package version exactly, for example `v0.0.2` for
 `0.0.2`. A branch push, tag push, draft or prerelease cannot publish to PyPI.
 
 The [publish workflow](../../../.github/workflows/publish.yml) reruns CI on
-the release commit. Only after all checks pass can the publishing job obtain
-a short-lived PyPI credential and upload the verified distributions.
-No stored PyPI API token is needed. Check the Actions run and verify the
-released version in a fresh environment with `python -m pip install mirrorlake==0.0.2`,
+the release commit. For v0.0.1 and v0.0.2, check that the publishing job was
+skipped and install the wheel from the GitHub release in a fresh environment.
+
+For later stable releases, the publishing job can obtain a short-lived PyPI
+credential and upload the verified distributions after all checks pass.
+Verify the released version with `python -m pip install mirrorlake==VERSION`,
 substituting the version you published.
