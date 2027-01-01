@@ -14,30 +14,20 @@ manage job definitions and simulate runs without a workspace or credentials.
 
 ## Quick start
 
-Use Python 3.11 or later. Install the v0.0.3 wheel from GitHub Releases.
-The [packaging guide](docs/guides/packaging/README.md) covers installation checks and PyPI approval.
+MirrorLake requires Python 3.11 or later. Install it from [PyPI](https://pypi.org/project/mirrorlake/)
+in an active virtual environment with pip.
 
 ```sh
-python -m pip install https://github.com/dtraskas/mirrorlake/releases/download/v0.0.3/mirrorlake-0.0.3-py3-none-any.whl
+pip install mirrorlake
 ```
 
-To try the examples from a checkout, use [uv](https://docs.astral.sh/uv/).
+Or add it to an existing [uv](https://docs.astral.sh/uv/) project.
 
 ```sh
-git clone https://github.com/dtraskas/mirrorlake.git
-cd mirrorlake
-uv sync --locked
-uv run --offline python examples/getting_started.py
+uv add mirrorlake
 ```
 
-The first sync may download dependencies. From then on, the examples run
-offline. The quick start creates `payments` and reads it from a second client
-in two independent scopes.
-
-```text
-Context: payments
-Decorator: payments
-```
+Both commands install the Databricks SDK as a dependency.
 
 ## Use it
 
@@ -108,6 +98,24 @@ for features available in the published wheel.
 - Local tests cover the supported SDK operations. They cannot establish workspace permissions or service parity.
 
 ## Development
+
+To try the examples from a checkout, use [uv](https://docs.astral.sh/uv/).
+
+```sh
+git clone https://github.com/dtraskas/mirrorlake.git
+cd mirrorlake
+uv sync --locked
+uv run --offline python examples/getting_started.py
+```
+
+The first sync may download dependencies. From then on, the examples run
+offline. The example creates `payments` and reads it from a second client
+in two independent scopes.
+
+```text
+Context: payments
+Decorator: payments
+```
 
 See [Contributing](CONTRIBUTING.md) for setup, branch names and API changes.
 Report security issues [privately](SECURITY.md).

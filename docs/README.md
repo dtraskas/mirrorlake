@@ -1,6 +1,21 @@
 # MirrorLake manual
 
-- [Getting started](getting-started/README.md) covers installation, the smoke test and the MVP examples.
+MirrorLake requires Python 3.11 or later. Install it from [PyPI](https://pypi.org/project/mirrorlake/)
+in an active virtual environment with pip.
+
+```sh
+pip install mirrorlake
+```
+
+Or add it to an existing [uv](https://docs.astral.sh/uv/) project.
+
+```sh
+uv add mirrorlake
+```
+
+Both commands install the Databricks SDK as a dependency.
+
+- [Getting started](getting-started/README.md) covers installation, the first offline example and the repository smoke test.
 - [Clients](guides/clients/README.md) explains both mocking styles, client lifetimes and the network guard.
 - [Simulated time](guides/time/README.md) shows how to advance a scope's clock and schedule transitions.
 - [Offline route coverage](guides/coverage/README.md) checks unsupported requests alongside a registered route.
