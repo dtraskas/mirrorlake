@@ -1,9 +1,9 @@
 # CI and PyPI releases
 
 MirrorLake v0.0.1 and v0.0.2 use [GitHub Releases](https://github.com/dtraskas/mirrorlake/releases)
-exclusively. v0.0.3 is also GitHub-only. The release workflow verifies these
-versions and skips the PyPI upload. Later releases require separate approval
-for PyPI.
+exclusively. The first PyPI upload can use the original v0.0.3 files.
+Every upload requires separate approval. Publishing a GitHub release
+only runs verification.
 
 [CI](../../../.github/workflows/ci.yml) runs on branch pushes and pull requests.
 It runs the offline tests on Python 3.11–3.14, including the manual link and
@@ -38,8 +38,8 @@ Use a clean dist directory so only one version is present. The
 ## Configure publishing once
 
 1. Create a GitHub environment named `pypi` in the repository settings.
-   Restrict deployments to release tags matching `v*` and enable a required
-   reviewer where available.
+   Require owner review and allow release tags matching `v*`. Also allow
+   the protected `main` branch for the first upload only.
 2. In [PyPI publishing settings](https://pypi.org/manage/account/publishing/),
    add a pending GitHub publisher for project `mirrorlake`, owner `dtraskas`,
    repository `mirrorlake`, workflow `publish.yml` and environment `pypi`.
@@ -55,7 +55,35 @@ Use a tag matching the package version exactly, such as `v0.0.3` for
 reruns CI on the release commit. Check that the publishing job was skipped
 and install the GitHub wheel in a fresh environment.
 
-## Approve a separate PyPI deployment
+## Verify the existing v0.0.3 release
+
+The workflow stored in the v0.0.3 tag skips PyPI. Use the updated
+[workflow on main](../../../.github/workflows/publish.yml) for this version.
+Run the following command from the repository to rehearse without publishing.
+
+```sh
+gh workflow run publish.yml --ref main -f approved_tag=v0.0.3 -f approve_pypi=false
+```
+
+Check that verification succeeds and the publish job is skipped. CI compares
+the package sources, manifest and lockfile with the original release commit,
+checks both GitHub downloads against their recorded SHA-256 hashes and
+tests the wheel in a clean environment. A rebuild cannot replace either file.
+
+The original package description still links to the previous GitHub wheel.
+Review that description before approving publication. To upload the exact
+v0.0.3 archives, the owner runs the same workflow on `main` with
+`approved_tag` set to `v0.0.3`, enables `approve_pypi` and reviews the
+`pypi` deployment in GitHub. After success, remove the `main` deployment
+rule and retire the one-time path. Keep the original tag intact.
+
+Verify a published version from outside the checkout using Python 3.11 or later.
+
+```sh
+uv run --no-project --isolated --with mirrorlake==0.0.3 python -I -c 'import mirrorlake; print(mirrorlake.mock)'
+```
+
+## Approve a later PyPI deployment
 
 For a later stable release, the repository owner must explicitly approve
 the exact tag. In GitHub Actions, select the release tag as the workflow

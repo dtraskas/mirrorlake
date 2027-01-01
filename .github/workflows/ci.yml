@@ -5,6 +5,11 @@ on:
     branches: ['**']
   pull_request:
   workflow_call:
+    inputs:
+      released_v003:
+        description: Verify the original GitHub distributions for the first PyPI upload
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -84,8 +89,21 @@ jobs:
           uv sync --locked
           uvx mypy@1.19.1 --python-executable .venv/bin/python src/mirrorlake
       - name: Build source archive and wheel
+        if: ${{ !inputs.released_v003 }}
         run: uv build --no-sources
+      - name: Fetch the original MirrorLake v0.0.3 distributions
+        if: inputs.released_v003
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          [[ "$(git rev-parse refs/tags/v0.0.3)" == 00b4d4568e7e6837860e34a4f1f8c30a83b715a2 ]]
+          git diff --exit-code refs/tags/v0.0.3 HEAD -- src pyproject.toml uv.lock
+          gh release download v0.0.3 --dir dist \
+            --pattern mirrorlake-0.0.3-py3-none-any.whl --pattern mirrorlake-0.0.3.tar.gz
       - name: Check release tag and distribution contents
+        env:
+          RELEASED_V003: ${{ inputs.released_v003 }}
         run: python3 .github/check_dist.py
       - name: Install with pip outside the checkout and exercise both mocking styles
         run: |

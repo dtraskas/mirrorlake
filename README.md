@@ -15,6 +15,7 @@ manage job definitions and simulate runs without a workspace or credentials.
 ## Quick start
 
 Use Python 3.11 or later. Install the v0.0.3 wheel from GitHub Releases.
+The [packaging guide](docs/guides/packaging/README.md) covers installation checks and PyPI approval.
 
 ```sh
 python -m pip install https://github.com/dtraskas/mirrorlake/releases/download/v0.0.3/mirrorlake-0.0.3-py3-none-any.whl
